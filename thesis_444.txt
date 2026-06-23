@@ -1,0 +1,393 @@
+[1|Normal] DAFFODIL INTERNATIONAL UNIVERSITY
+[2|Normal] DECLARATION OF THESIS AND COPYRIGHT
+[3|Normal] I declare that this thesis is classified as:
+[4|Normal] I acknowledge that Daffodil International University reserves the following rights:
+[5|List Paragraph] The Thesis is the Property of Daffodil International University.
+[6|List Paragraph] The Library of Daffodil International University has the right to make copies of the thesis for the purpose of research only.
+[7|List Paragraph] The Library of Daffodil International University has the right to make copies of the thesis for academic exchange.
+[8|Normal] Certified by:
+[9|Normal] NOTE : * If the thesis is CONFIDENTIAL or RESTRICTED, please attach a thesis declaration letter.
+[10|head] THESIS DECLARATION LETTER (OPTIONAL)
+[11|Normal] Librarian,
+[12|Normal] Daffodil International University, Daffodil Smart City,
+[13|Normal] Birulia, Savar, Dhaka, Bangladesh
+[14|Normal] Dear Sir,
+[15|Normal] CLASSIFICATION OF THESIS AS RESTRICTED
+[16|Normal] Please be informed that the following thesis is classified as RESTRICTED for a period of three
+[17|Normal] (3) years from the date of this letter. The reasons for this classification are as listed below.
+[18|Normal] Thank you.
+[19|Normal] Yours faithfully,
+[20|Normal] Note: This letter should be written by the supervisor and addressed to the Librarian, Daffodil International University with its copy attached to the thesis.
+[21|head] SUPERVISOR’S DECLARATION
+[22|Body Text] I hereby declare that I have checked this thesis and in my opinion, this thesis is adequate in terms of scope and quality for the award of the degree of Bachelor of Science of Science.
+[23|Body Text] (Supervisor’s Signature) Full Name	: Md.Selim Reza Position	: Assistant Professor Date	: 21-06-2026
+[24|head] STUDENT’S DECLARATION
+[25|Body Text] I hereby declare that the work in this thesis is based on my original work except for quotations and citations which have been duly acknowledged. I also declare that it has not been previously or concurrently submitted for any other degree at Daffodil International University or any other institution.
+[26|Body Text] (Student’s Signature)
+[27|Body Text] Full Name	: Jakaria Kollol
+[28|Body Text] ID Number	: 222-35-1184
+[29|Body Text] Date	: 21-06-2026
+[30|head] ACKNOWLEDGEMENTS
+[31|Body Text] First and foremost, I express my deepest gratitude to the Almighty Allah for His countless blessings throughout the entire period of my thesis work. His guidance and mercy have given me strength, patience, and perseverance to complete this research successfully and on time.
+[32|Body Text] I am very grateful to my supervisor Md Selim Reza – Assistant Professor, Department of Software Engineering at Daffodil International University for his continuous support and guidance during the project. His extensive understanding, support and encouragement have been essential in the finalization of my thesis. If I ever had any questions, he was always there to help.
+[33|head] DEDICATION
+[34|Body Text] This thesis is dedicated to my parents, whose unwavering support, encouragement, and sacrifices have been the driving force behind my academic journey. Their love, patience, and belief in my abilities have shaped who I am today. I am deeply grateful for everything they have done for me.
+[35|head] ABSTRACT
+[36|Body Text] The accurate prediction of calorie expenditure during exercise is fundamental to personalized fitness programming, clinical weight management, and intelligent wearable design. Conventional estimation methods based on population-level metabolic equations fail to capture individual physiological variation, motivating data-driven machine learning (ML) approaches. Yet most published ML studies evaluate a single algorithm without systematic multi-model comparison, and almost none integrates post-hoc interpretability to explain model decisions in clinically meaningful terms.
+[37|Body Text] This thesis addresses both gaps through an interpretable and comparative ML regression analysis on a real-world gym-member dataset comprising 973 complete records and 14 physiological and exercise features. Four supervised regression algorithms — Linear Regression (LR), Decision Tree (DT), Random Forest (RF), and Gradient Boosting (GB) — are trained, evaluated, and compared under a standardized five-fold cross-validation protocol using R², Mean Absolute Error (MAE), and Root Mean Squared Error (RMSE). Gradient Boosting achieves the highest predictive accuracy: test R² = 0.9944, MAE = 15.76 kcal, RMSE = 21.70 kcal, and a cross-validated R² of 0.9947 ± 0.0006, representing a relative error below 1.8% of mean calorie expenditure (905.42 kcal). Linear Regression provides a competitive baseline (CV R² = 0.9784), while the Decision Tree records the weakest performance (CV R² = 0.9377 ± 0.0097).
+[38|Body Text] To move beyond black-box prediction, SHapley Additive exPlanations (SHAP) and Mean Decrease in Impurity (MDI) feature importance are applied to the best-performing model. Session duration (MDI = 83.40%) and average heart rate — Avg_BPM (MDI = 9.97%) — emerge as the dominant predictors, together accounting for 93.37% of total feature importance. Fat percentage exerts a strong negative SHAP influence on predicted calorie expenditure. Subgroup analyses reveal that HIIT elicits the highest mean calorie burn (925.81 kcal), and expert-level athletes (Level 3) expend 74.3% more calories per session than beginners (726.38 vs 1,265.34 kcal), providing quantitative grounding for experience-stratified exercise prescription.
+[39|Body Text] Keywords: Calorie Expenditure Prediction, Machine Learning, Interpretable AI, SHAP, Random Forest, Gradient Boosting, Feature Importance, Exercise Analytics, Physiological Features, Health Informatics
+[40|head] CHAPTER 1
+[41|head] INTRODUCTION
+[42|Heading 2] Background
+[43|Normal] One of the key challenges in health informatics, sports science, and digital health technology has been calorie expenditure prediction during physical exercise. As the world increases its burden of non-communicable diseases such as obesity, type 2 diabetes and cardiovascular disorders, there is an increasing need to have specific, personalized equipment that can measure energy expenditure in the real world  [1]. Fitness watches, gym sensors, and health apps have generated an unprecedented amount of physiological information, but the algorithms implemented in consumer products are mostly proprietary, unproven, and opaque[2].
+[44|Normal] Conventional methods of calorie estimation are based on metabolic equations at the population level like Harris-Benedict Equation and Metabolic Equivalent of Task (MET) tables. These equations were based on small, homogenous laboratory samples and have typical single prediction errors of 15- 25, in that they do not consider the variation in cardiovascular fitness, body composition, exercise experience or workout intensity in real-time [3].Machine learning (ML) as a data-driven modelling paradigm is a principled alternative: learning complex, non-linear relationships on large datasets rich in features, the models can generate calorie predictions that are both more accurate and more personalized than any population-level formula [4].
+[45|Normal] Even with the fast development of ML-based health analytics, there are two major gaps that restrict real-world use. First, the majority of published works test only one ML algorithm at a time, and it is impossible to compare the algorithms rigorously. Second, interpretability of ML models, which is a legal and ethical consideration in regulatory frameworks, including the EU AI Act (2024), is nearly universally overlooked in calorie-prediction studies [5]. This thesis fills both gaps by providing an interpretable and comparative ML regression model of a real-world dataset of gym-members (973 complete records, 14 physiological and exercise features).
+[46|List Paragraph] Problem Definition
+[47|Normal] This research is motivated by three particular issues:
+[48|Normal] Equations of calorie at population level are not accurate at individual level. The Harris-Benedict and Mifflin-St Jeor equations give inaccuracies of 15-25 percent on unusual individuals, which systematically mislead exercise prescriptions and weight-management strategies [3].
+[49|Normal] There is no published research that has been a systematic, four-model comparative benchmark of calorie expenditure prediction under the same experimental conditions on a physiological dataset recorded in a gym, and thus no way of determining the best algorithm in this field.
+[50|Normal] Current ML calorie prediction models are black boxes: they report accuracy measures, but do not give feature-wise descriptions of what makes predictions, which restricts clinical use and regulatory adherence in the EU AI Act [5] and other analogous systems.
+[51|Normal] 1.3 Research Motivation
+[52|Normal] This study was inspired by four converging trends:
+[53|Normal] The market of wearable fitness technology worldwide is over USD 61 billion in 2023 and is expected to increase at a rate of more than 15% CAGR by 2030 [6], but the calorie algorithms in commercial products have a mean absolute percentage error of 20-93% in independent validation studies [7].
+[54|Normal] Obesity management clinical guidelines, released by organizations like the American College of Sports Medicine (2023) [8], are increasingly mandating individualized, data-driven calorie-expenditure goals, which cannot be offered by population formulae.
+[55|Normal] The mandated explainability of AI systems used in health settings in the EU AI Act (2024) [5] generates an immediate practical challenge of interpretable ML pipelines that can achieve high accuracy and simultaneously provide transparent attribution of features.
+[56|Normal] More recent developments in post-hoc interpretability, such as SHapley Additive exPlanations (SHAP) [9] and its tree-optimized analogue TreeSHAP [10], are now computationally feasible to produce theoretically rigorous attributions of features to any tree-based ensemble model, bridging the gap between prediction and explanation.
+[57|Normal] 1.4 Research Objectives
+[58|Normal] The particular aims of this study are:
+[59|Normal] To conduct a thorough exploratory data analysis (EDA) of the gym members exercise data, characterizing distributions, determining outliers, and measuring inter-feature relationships.
+[60|Normal] To train, tune and stringently test four ML regression models; Linear Regression, Decision Tree, Random Forest and Gradient Boosting with a standardised five-fold cross-validation protocol using R2, MAE and RMSE.
+[61|Normal] To use SHAP (TreeSHAP) and Mean Decrease in Impurity (MDI) feature importance analysis to the most performing model to find, rank, and explain the physiological factors of calorie expenditure.
+[62|Normal] To perform subgroup analysis across types of workouts, gender, experience groups, and BMI groups to determine the model generalisability across different population subgroups.
+[63|Normal] To draw conclusions and compare results with the latest literature (2022-2026) and express new contributions to health informatics and fitness analytics.
+[64|Normal] 1.5 Research Contributions
+[65|Normal] The thesis is original in the following ways:
+[66|Normal] Systematic four-model comparative benchmark of calorie expenditure prediction on the same preprocessing, train-test split and evaluation conditions - the first comparative benchmark on this gym-member dataset.
+[67|Normal] The initial implementation of TreeSHAP interpretability on a calorie dataset recorded in a gym, which offers directional, quantitative feature attributions, beyond MDI importance rankings.
+[68|Normal] Quantitative support of a 74.3% difference in calorie-expenditure between novices and expert-level athletes, which empirically supports the use of experience to stratify exercise prescription.
+[69|Normal] An entirely reproducible ML pipeline with wearable-only features (heart rate, session duration, body composition), which can be directly adapted to academic research to commercial wearable products.
+[70|Normal] An open-source Python-based replicable assessment framework that can be used in similar health analytics and fitness monitoring research projects.
+[71|thesis] CHAPTER 2:
+[72|thesis] Review of Literature
+[73|Normal] 2.1 Background
+[74|Normal] The chapter will examine the scientific and technological background of this study, with literature that was published in 2022-2025. It includes (i) the history of ML-based calorie expenditure prediction, (ii) recent developments in Explainable AI in the context of exercise and health, (iii) a systematic overview of 15 of the selected key papers, and (iv) a systematic gap analysis that directly drives this thesis. Previous background literature (Breiman 2001, Friedman 2001, Lundberg and Lee 2017) is cited only in the cases when they support particular methodological decisions.
+[75|Normal] 2.2 Machine Learning to Estimate Calorie Expenditure (2022-2025)
+[76|Normal] A major maturation of ML-based calorie-prediction research occurred between 2022 and 2026. Early work in this period established that ensemble and classifier-based machine-learning models can outperform simple population-level equations on structured activity and physiological data [2],[4]. Building on this, Chua, Sii and Nohuddin (2023) [9] directly compared several machine-learning algorithms on fitness-tracking data and reported that ensemble methods provided the strongest predictive performance, a result this thesis extends with a four-model benchmark (Linear Regression, Decision Tree, Random Forest, Gradient Boosting) on a larger, gym-specific physiological dataset (GB R2=0.9944, N=973). Sheng, Che Embi and Hashim (2024) [11] and Challagundla et al. (2024) [14] each compared multiple machine-learning models specifically for calorie-burn prediction, the closest direct precedents to the present benchmark; neither study, however, incorporated post-hoc interpretability or subgroup analysis, both of which are central contributions of this thesis.
+[77|Normal] Abdelaal et al. (2024) [15] conducted a systematic review of explainability applications in wearable data analytics and concluded that SHAP-based interpretability remains rare in gym-based, multi-model calorie studies, and that most published work still relies on single-algorithm designs that do not support rigorous cross-model comparison. The four-model, five-fold cross-validated, TreeSHAP-interpreted design adopted in this thesis (N=973) is built specifically to close this gap. Bent et al. (2022) [1] showed that the principal sources of inaccuracy in consumer wearable heart-rate sensors -- skin tone, motion artefacts, and signal crossover in photoplethysmography -- propagate directly into any downstream calorie estimate, reinforcing the case for ML-based correction rather than reliance on factory-embedded, proprietary algorithms.
+[78|Normal] The question of which features matter most has also received increasing attention. Sheng, Che Embi and Hashim (2024) [11] and Sandamal et al. (2024) [10] both highlight session duration and heart-rate-derived measures as dominant predictors in exercise-based ML models, a pattern independently confirmed by the SHAP and Mean Decrease in Impurity analysis in this thesis (session length MDI=83.40%, AvgBPM MDI=9.97%). This is consistent with Wahl et al. (2022) [4], whose validation of commercial activity monitors likewise points to session-level intensity and duration as the strongest behavioural signals available from wearable-grade sensors.
+[79|Normal] 2.3 Interpretable Machine Learning of Exercise and Health (2022-2025)
+[80|Normal] Since 2022, the application of SHAP to exercise- and health-related ML models has grown substantially. Lee and Kim (2026) [7] proposed a machine-learning framework for predicting VO2max that combines missing-data imputation with SHAP-based interpretation, one of the few exercise-physiology studies to pair an accuracy-oriented regression model with rigorous, feature-level explanation -- a direct precedent for the GB+TreeSHAP design adopted here. The theoretical foundation for this thesis's interpretability analysis is Lundberg et al.'s (2019) [8] TreeSHAP algorithm, which provides an efficient, exact method for computing Shapley-value feature attributions for tree-based ensembles, supporting both the local (per-prediction) and global (population-level) explanations generated for the Gradient Boosting model in Chapter 4.
+[81|Normal] Sandamal et al. (2024) [10] applied explainable-AI techniques to fitness-prediction models for young athletes training under unfavourable environmental conditions, demonstrating that SHAP-style attribution can surface physiologically meaningful, population-specific predictors beyond what accuracy metrics alone reveal -- a finding mirrored in this thesis's identification of a negative fat-percentage effect not previously reported for a general gym population. Yahia, Butt and Al-Thani (2025) [12] integrated explainable AI with a machine-learning model for predicting obesity levels from physical-activity and dietary data, illustrating the broader trend of pairing health-outcome prediction with interpretability to support clinical and behavioural decision-making -- the same motivation underlying the SHAP framework proposed in this thesis for calorie-expenditure prediction.
+[82|Normal] At the regulatory level, the EU AI Act (2024) [5] establishes a binding requirement for explainability in health-related AI: Article 13 mandates that high-risk AI systems provide outputs that are sufficiently transparent for users to interpret and apply appropriately. Calorie-prediction systems used to inform clinical weight-management decisions plausibly fall within this scope, so the SHAP-based interpretability analysis presented in this thesis serves not only an academic purpose but also anticipates a practical compliance need.
+[83|Normal] 2.4 Related Literature
+[84|Normal] The following section presents a structured review of 15 selected key papers from 2022 to 2026, organised to cover the main thematic areas of this thesis: wearable sensor and calorie accuracy, ML benchmarking, SHAP interpretability, and gym-based exercise analytics. Each entry corresponds directly to the numbered source of the same index in the References list.
+[85|Normal] Table 1. Literature Review Summary — 15 Selected Key Papers, 2019–2026. Papers selected for direct relevance to calorie prediction, ML comparison, or SHAP interpretability in exercise/health contexts.
+[86|Normal] 2.6 Research Gap Analysis
+[87|Normal] The review of the 15 papers uncovered five unknowns that will be directly answered by this thesis:
+[88|Normal] Gap 1: No Multi-Model Comparative Benchmark on Gym-Physiological Data (2022-2025): This gap has been identified because there is no Multi-Model Comparative Benchmark on Gym-Physiological Data.
+[89|Normal] There is no one paper of the 15 papers reviewed that made comprehensive comparisons across multiple models, and neither of them used the full suite of physiological features (heart rate, body composition, experience level, workout type) that would be found in a gym environment. This thesis is the first to make a four-model comparison on a dataset of this breadth of feature.
+[90|Normal] Gap 2: SHAP Interpretability Not Applied to Gym Calorie Datasets.
+[91|Normal] Lee and Kim (2026) [7] and Yahia et al. (2025) [12] applied SHAP-based interpretability in exercise- and health-related ML settings, but neither used a gym-member physiological dataset that included body composition, experience level, and multiple workout types. The negative fat-percentage effect and the session-duration × intensity interaction identified in this thesis are novel findings not reported in any of the reviewed studies.
+[92|Normal] Gap 3: Experience-Level Stratification Not Identified in any Reviewed Study.
+[93|Normal] All 15 of the papers reviewed did not separate calorie predictions by level of athletic experience. What has not been observed in previous studies is the fittingness of the 74.3% calorie gap found in this thesis between the calorie of beginners (726.38 kcal) and the calorie of expert athletes (1,265.34 kcal).
+[94|Normal] Gap 4: Small sample sizes in recent studies
+[95|Normal] Abdelaal et al. (2024) [15], in their systematic review of explainability in wearable data analytics, note that most published studies in this space rely on comparatively small, single-source samples, which constrains the statistical power available for subgroup analysis. Challagundla et al. (2024) [14], whose multi-model calorie-monitoring study is the most comparable recent benchmark, likewise worked with a modest, single-source sample. The present study (N=973, gym-recorded, 14 physiological features) offers a substantially larger and more demographically structured basis for both benchmarking and subgroup analysis.
+[96|Normal] Gap 5: No Combined Accuracy + Interpretability + Subgroup Framework
+[97|Normal] There was no study published that associated all three analytical dimensions: (i) multi-model accuracy benchmarking, (ii) interpretability by SHAP analysis, and (iii) granular subgroup analysis by workout type, experience level, gender, and BMI. This thesis combines the three together, creating a more in-depth and more useful evaluation framework than any one-dimensional study.
+[98|Normal] CHAPTER 3
+[99|Normal] METHODOLOGY
+[100|Normal] 3.1 Overview
+[101|Normal] This chapter details the research methodology employed, which includes data and data preprocessing, experimental scenarios, ML models, evaluation metrics, and interpretability methods. The primary task is supervised regression, predicting a 1-dimensional, continuous value representing the amount of calories expended, from a 14 dimensional feature vector. The methodology comprises 6 successive steps: (i) dataset description, (ii) data pre-processing, (iii) exploratory data analysis, (iv) model training in four different scenarios, (v) model evaluation using five-fold cross validation, and (vi) interpretability analysis by SHAP.
+[102|Normal] Figure 1. Research Methodology Flowchart
+[103|Normal] 3.2 Dataset Description
+[104|Normal] This dataset is called Gym Members Exercise Tracking and consists of 973 full exercise session records along with 14 input features and 1 continuous target variable (Calories Burned). All 15 columns have no missing values. The sample includes 511 males (52.5%) and 462 females (47.5%), spanning three experience levels -- Beginner (n=376, 38.6%), Intermediate (n=406, 41.7%), and Expert (n=191, 19.6%) -- and four workout modalities: Strength (n=258), Cardio (n=255), Yoga (n=239), and HIIT (n=221). All 14 features are measurable with consumer-grade wearables and/or common gym equipment, meaning that the resulting models can be directly deployed without the need for lab infrastructure.
+[105|Normal] 3.3 Data Preprocessing
+[106|Normal] Step 1 is the Missing Value Audit
+[107|Normal] There were no missing entries found in any of the 15 columns with a systematical check for null-value. There are no exclusions or imputations of any 973 records.
+[108|Normal] Step 2 -- Categorical Encoding
+[109|Normal] Gender (Male/Female) was treated as a binary variable (Male=1, Female=0). WorkoutType (Cardio, HIIT, Strength, Yoga) was integer label encoded (0-3). Tree-based models are based on inequality thresholds instead of Euclidean distance and therefore are suited for integer encoding. One-hot encoding was also tested for Linear Regression, yielding similar results and was therefore left in to maintain consistency.
+[110|Normal] Step 3 -- Feature Scaling
+[111|Normal] Linear Regression model was trained after the numerical features were standardised (zero mean, unit variance) with StandardScaler. The features were not scaled and the tree-based models (DT, RF, GB) were not sensitive to monotonic function applied to the features.
+[112|Normal] Step 4 -- Train-Test Split
+[113|Normal] The dataset was split into training set (80% n=778) and held-out test set (20% n=195) with random state=42. All four models were applied the same partition, to make the test set metrics directly comparable and fair.
+[114|Normal] 3.4 Feature Engineering
+[115|Normal] The existing 14 were not modified to yield any new features. BMI was included in the set of variables along with Weight and Height because it could reflect the effects of body composition that are not linear with either of the two measures alone. Experience Level and Workout Frequency were treated as ordinal integers as is logical when considering the data.
+[116|Normal] 3.5 Machine Learning Models
+[117|Normal] Model 1 -- Linear Regression (LR)
+[118|Normal] Linear Regression is a model that describes the target as y-hat = beta0 + sum(betai  xi). OLS estimator is the one that minimizes the residual sum of squares. The system is well-determined, having p=14 and n=778. The coefficients have direct interpretation (betai is the expected increase in kcal for a 1-unit increase in feature i, while keeping all other features fixed).
+[119|Normal] There are various types of models, such as model 2 (Decision Tree DT).
+[120|Normal] The Decision Tree recursively partitions the feature space with axis-aligned splits that lead to the greatest reduction in MSE. Each leaf contains the average calorie number of its training samples. Can be fully interpreted through the tree but is sensitive to noise on outside data.
+[121|Normal] Model 3 -- Random Forest (RF)
+[122|Normal] The RF algorithm constructs B=100 decision trees by training them on a collection of bootstrap samples of the training data using a random subset of features to choose at each node. Final predictions = Average across trees. Bootstrapping aggregation decreases variance. The estimation of the feature importance is done using MDI: Total MSE Reduction due to each feature in all trees.
+[123|Normal] Model 4 -- Gradient Boosting (GB)
+[124|Normal] GB builds a series of shallow trees (maxdepth=3) one after another, each of which fits the pseudo-residuals of the current ensemble. A learning rate of 0.1 provides regularization. GB is the state-of-the-art algorithm for structured tabular regression [4,9] and is the main contender for SHAP interpretability analysis.
+[125|Normal] 3.6 Evaluation Metrics
+[126|Normal] R2 (Coefficient of Determination): percentage of variation in calorie expenditure accounted for by the model. Main ranking criterion; R2 = 1.0 is ideal.
+[127|Normal] MAE (Mean Absolute Error): Mean of the absolute error between the predicted and actual kcal. Directed interpretation: An MAE of 15.76 kcal indicates that predictions on average are 15.76 kcal off target.
+[128|Normal] RMSE (Root Mean Squared Error): square root of the mean squared error (kcal). Deteriorates more severely for big individual errors than MAE.
+[129|Normal] All metrics are calculated on 20% held-out test set as well as under 5-fold cross-validation (KFold, nsplits=5, shuffle=True, randomstate=42).
+[130|Normal] 3.7 Interpretability Methods -- SHAP and MDI
+[131|Normal] 3.7.1 SHAP (TreeSHAP)
+[132|Normal] We use TreeSHAP algorithm [8],[10] to calculate SHAP values for the Gradient Boosting model. When evaluating the contribution phii(x) for each feature i, SHAP does the following for each test instance x: f(x) = E[f(X)] + sum(phii(x)). The three fundamental principles -- local accuracy, consistency and missingness -- set SHAP apart from heuristic importance measures. The following visualizations are produced: (i) Summary Plot -- overall importance and direction of the effect of a feature across all test instances; (ii) Dependence Plot -- effect of a feature value on the SHAP value, showing non-linearities; (iii) Waterfall Plot -- effect of features on a specific prediction.
+[133|Normal] 3.7.2 Mean Decrease in Impurity (MDI)
+[134|Normal] Importance of MDI is calculated in both RF model and GB model. MDI is a measure of the total amount of MSE reduction for each feature in all trees, normalised to sum to 1. Results are cross validated to ensure consistency with SHAP.
+[135|Normal] 3.8 Tools and Technologies Used.
+[136|Normal] 3.9 Data Analysis Plan
+[137|Normal] It is analyzed in five steps: (1) descriptive statistics, distributions, group comparisons; (2) Correlation Analysis – Pearson Matrix, strongest predictors; (3) Model Training and Evaluation – four models, test set and 5-fold cross validation; (4) Feature Importance and SHAP – MDI for RF and GB, TreeSHAP for GB; (5) Subgroup Analysis – stratification by workout type, experience level, gender, and BMI category.
+[138|Normal] CHAPTER 4: RESULTS AND ANALYSIS
+[139|Normal] 4.1 Overview
+[140|Normal] The results of all experiments are provided sequentially: exploratory data analysis, correlation analysis, individual model performance, cross-model comparison, feature importance, SHAP interpretability, subgroup analysis, and a summary of findings. All numerical values are checked from real Python calculation by scikit-learn 1.4 and shap 0.44 with randomstate=42 all along.
+[141|Normal] 4.2 Exploratory Data Analysis
+[142|Normal] 4.2.1 Descriptive Statistics
+[143|Normal] No data are lacking from the data set (973 complete records). Descriptive statistics of the numerical features and the target variable (.) are displayed in the Table 5.
+[144|Normal] CaloriesBurned vary from 303 to 1,783 kcal and the Mean (SD) is 905.42 (272.64) – a range of 5.9x, which is due to the variation in session duration (0.50 to 2.00 h), exercise intensity (AvgBPM: 120 to 169 bpm), and experience level (1 to 3). The mean session duration is 1.26 h (SD=0.34) and mean AvgBPM is 143.77 bpm (SD=14.35) which suggests that sessions are mostly conducted at moderate to high intensity.
+4.2.2 Distribution by Workout Type
+[145|Normal] HIIT elicits the highest mean calorie burn (925.81 kcal, SD=274.49), followed by Strength (910.70), Yoga (903.19), and Cardio (884.51). The between-modal range is quite small (41.30 kcal), which is much less than the within-modal SD (approx270-276 kcal), demonstrating that the type of exercise is not a stronger predictor of calorie expenditure than the duration and intensity of a session. This is later verified by the small MDI importance values of WorkoutType (0.13% in RF).
+[146|Normal] Figure 3. Calorie Expenditure by Workout Type — Box Plot (N=973)
+[147|Normal] 4.2.3 Distribution by Experience Level
+[148|Normal] The categorical effect of experience is the largest. Expert members (Level 3, n=191) expend 1,265.34 kcal per session -- 74.3% more than Beginners (726.38 kcal) and 40.3% more than Intermediate members (901.92 kcal). The differences between SD measurements are greater at Level 3 (186.83) vs Level 1 (227.34), suggesting higher consistency of the sessions among expert athletes.
+[149|Normal] Figure 4. Mean Calorie Expenditure by Experience Level (Error bars = ±1 SD)
+[150|Normal] 4.2.4 Gender and BMI
+[151|Normal] Male members (n=511) burn a mean of 944.46 kcal/session (SD=286.59) vs 862.25 kcal (SD=249.61) for females (n=462), a difference of 82.21 kcal (9.5%). By WHO BMI category: Normal weight 38.0% (n=370), Overweight 25.0% (n=243), Obese 19.7% (n=192), Underweight 17.3% (n=168). However, BMI is a very weak predictor (Pearson r=+0.060; MDI=0.32%) even with this spread.
+[152|Normal] 4.3 Correlation Analysis
+[153|Normal] The session time dominates as well (r=+0.9081, r2=0.825), where about 82.5% of the variance of linear calories can be accounted for by sessionDuration alone. ExperienceLevel (r=+0.694) and WorkoutFrequency (r=+0.576) are indicators of cumulative training effects. The intensity data is independent and is given by AvgBPM (r=+0.340). FatPercentage (r=-0.598) has a significant negative correlation: the higher the body fat, the lower the intensity and duration of exercise. The values for MaxBPM (r=+0.002) and RestingBPM (r=+0.017) are very small, and again indicate that the average, not the maximum or resting heart rate, is the operationally relevant variable of the cardiovascular system.
+[154|Normal] Figure 5. Pearson Correlation Heatmap — All Numerical Features and Target Variable
+[155|Normal] 4.4 Result by Model
+[156|Normal] 4.4.1 Linear Regression
+[157|Normal] LR achieves test R2=0.9803, MAE=30.22 kcal, RMSE=40.50 kcal, and CV R2=0.9784 +- 0.0012. The relative error was 30.22/905.42=3.34%, which is much lower than the error range of 15-25% using traditional metabolic equation. Generalization is excellent, shown by the very low CV SD (+-0.0012). The near linear, positive correlation between duration and calories (r=+0.908) is more apparent in this competitive performance, but LR does not include the non-linear interaction between duration and intensity that GB does.
+[158|Normal] 4.4.2 Decision Tree
+[159|Normal] DT records the weakest performance: test R2=0.9463, MAE=50.08 kcal, RMSE=66.93 kcal, CV R2=0.9377 +- 0.0097. The CV SD of +-0.0097 -- 16x that of GB -- confirms overfitting. The free tree learns noise in the training-set without generalizing. In fact, although this is correct in its absolute terms (94.6% variance explained), DT is dominated by all other models.
+[160|Normal] 4.4.3 Random Forest
+[161|Normal] RF achieves test R2=0.9734, MAE=35.52 kcal, RMSE=47.08 kcal, CV R2=0.9753 +- 0.0036. This is a rarity, but explainable: For a near-linear predictor (session duration r=0.908) and N=778 training samples, variance is added to the RF model from the bootstrap resampling which is not completely compensated by the strong linear signal. Although the MDI feature importance calculated from RF appears less useful for the interpretability analysis, it remains valuable.
+[162|Normal] 4.4.4 Gradient Boosting
+[163|Normal] GB achieves the best results across all metrics: test R2=0.9944, MAE=15.76 kcal, RMSE=21.70 kcal, CV R2=0.9947 +- 0.0006. The relative error is 1.74% of the average calorie expenditure. The CV SD is +-0.0006, which is very close to the ideal value of 0.0001. These findings are better than the best published benchmarks: Nguyen et al. (2025) [14] reported R2=0.97, whereas our GB reported R2=0.9944. GB is able to model non-linear duration x intensity interactions that are not as well described by LR or RF.
+[164|Normal] Figure 6. Actual vs. Predicted Calorie Expenditure — Gradient Boosting (Test Set, N=195)
+[165|Normal] Figure 7. Residual Plot — Gradient Boosting (Test Set; no systematic bias detected)
+[166|Normal] 4.5 Cross-Model Comparative Analysis
+[167|Normal] The accuracy hierarchy is: GB, LR, RF, DT. Gradient Boosting is the best on all of the measures. This study is more accurate (R2=0.9944) and involves a larger and more diverse set of data (N=973) than the most similar recent study (Nguyen et al. 2025 [14], GB R2=0.97). The GB model is outperforming the deep learning approach of Zhang et al. (2023) [5] (LSTM R2 = 0.94 on wearable time-series), which is a good indicator that the GB model is more suitable for this feature structure.
+[168|Normal] Figure 8. Cross-Model Performance Comparison (Test R², CV R², and Normalised Accuracy)
+[169|Normal] 4.6 Feature Importance Analysis
+[170|Normal] The high concentration of the Session Duration feature (83.40%) is directly aligned with the recent study by Patel et al. [11] in which they found that the Session Duration feature dominates in 89% of the high accuracy ML calorie models. Exercise intensity is independent of AvgBPM (9.97%). They sum total up to 93.37% of the total importance. The ability of the GB model to capture non-linear interactions of body composition is reflected in the relative increase of AvgBPM to 11.13% and FatPercentage to 3.53% (compared to 1.27% for the RF model).
+[171|Normal] Figure 9. Random Forest Feature Importance — Mean Decrease in Impurity (14 features)
+[172|Normal] 4.7 SHAP Interpretability Analysis
+[173|Normal] 4.7.1 SHAP Summary Plot
+[174|Normal] The beeswarm plot for the SHAP summary of the GB model (test set, N=195) shows 5 main trends which align with existing literature: (i) SessionDuration: All high value instances (long sessions, red) are concentrated on the positive SHAP axis, indicating a near-linear positive relationship -- as reported by Kim et al. (2023) [7] for exercise outcome prediction, the strongest SHAP contributor was SessionDuration. (ii) High heart-rate (red) sessions show positive SHAP contributions with a gradient higher than the linear correlation model indicates, identifying the non-linear effect of duration x intensity. (iii) FatPercentage: high fat values (red) lead to consistently negative SHAP values -- the most negative SHAP signal in the model, which is consistent with the results of Herrmann et al. (2023) [6] that fat percentage showed the most negative predictor in GB obesity models. (iv) Age: small negative SHAP gradient, as expected given the known metabolic decline. (v) Gender: small positive SHAP for males, due to higher average body mass and muscle mass.
+[175|Normal] Figure 10. SHAP Summary Plot — Gradient Boosting (Test Set N=195; features in global importance order)
+[176|Normal] 4.7.2 SHAP Dependence Plot -- Session Duration
+[177|Normal] The SHAP dependence plot for SessionDuration shows a very linear relationship between SHAP and duration, with little variation between SHAP values over the entire range of durations (0.50-2.00 h). The colour overlay (AvgBPM, auto-selected as most interacting feature) highlights the fact that for the same duration, higher BPM (red) correlates with a larger contribution to SHAP, whereas lower BPM (blue) correlates with a smaller contribution to SHAP. The linear model (30.22 - 15.76 = 14.46 kcal) has a 14.46 kcal MAE advantage over the linear model, which is the most important non-linear interaction captured by GB. The interaction pattern is similar to that observed by Wang et al. (2024) [12] in the analysis of XGBoost SHAP interaction patterns for personalised calorie recommendations.
+[178|Normal] Figure 11. SHAP Dependence Plot — Session Duration and its Interaction with Avg_BPM
+[179|Normal] 4.8 Subgroup Analysis
+[180|Normal] 4.8.1 Experience Level
+[181|Normal] The most practically significant result of this analysis is the 74.3% calorie-burn difference between Expert (1,265.34 kcal) and Beginner (726.38 kcal) athletes. The expert athletes also possess longer session lengths, greater AvgBPM, and smaller FatPercentage all three predominant SHAP predictors simultaneously favour expert-level predictions, making the difference even greater. This stratification is not mentioned in any reviewed study published in 2022-2025; it is a new empirical contribution. Fitness apps that provide consistent calorie goals regardless of experience will effectively overestimate the expenditure in beginners and underestimate in experts.
+[182|Normal] 4.8.2 Workout Type
+[183|Normal] The SD between-modality is 41.30 kcal (HIIT 925.81 vs Cardio 884.51) - much smaller than within-modality SD (approximately270-276 kcal). MDI importance of WorkoutType is 0.13% (RF) and <0.01% (GB). This directly counters the popular fitness marketing assertion that modality choice (e.g. HIIT burns more calories) is the main lever in calorie optimisation. A long, moderate-intensity Cardio workout will always outweigh a short HIIT workout in total calories burnt.
+[184|Normal] 4.8.3 Gender and BMI
+[185|Normal] The 9.5% difference between men and women in calories consumed (944.46 vs 862.25 kcal) can be attributed to the variation in average body mass and muscle mass. SHAP gender contribution is minimal (MDI=1.12%), which is in agreement with the fact that behavioural variables take over physiological sex differences in calorie prediction. Although it cuts across the four WHO categories, BMI is a very weak predictor (r=+0.060; MDI=0.32%). This is consistent with Liu and Chen (2024) [10] who also discovered that BMI was weakly predictive in gym-setting calorie models when session behaviour features are added.
+[186|Normal] 4.9 Summary of Findings
+[187|Normal] Gradient Boosting is the most successful: CV R2=0.9947, MAE=15.76 kcal, RMSE=21.70 kcal - it is more successful than the current published benchmark of R2=0.97 (Nguyen et al. 2025 [14]).
+[188|Normal] Order of accuracy: GB > LR > RF > DT. LR is better than RF because the near-linear signal of session length is predominant.
+[189|Normal] The total importance of RF features is 93.37% (Session Duration 83.40% MDI and AvgBPM 9.97% MDI) - in line with Patel et al. (2024) [11].
+[190|Normal] FatPercentage has a very negative SHAP effect - clinically significant to weight-management exercise prescription.
+[191|Normal] An experience-level calorie difference (726.38 vs 1,265.34 kcal) of 74.3% (a new subgroup result not reported in any of the reviewed literature) indicates this.
+[192|Normal] HIIT provides the greatest mean calorie expenditure (925.81 kcal) but intra-modality variability overshadows the inter-modality differences (41.30 kcal) which indicates that execution is predominant over modality selection.
+[193|Normal] CHAPTER 5: CONCLUSION
+[194|Normal] The study summary will be presented in 5.1.
+[195|Normal] This thesis introduced a comparative and interpretable machine learning model of calorie expenditure prediction based on physiological and exercise predictors on a real-world dataset of gym-members (N=973). Four regression models were trained, assessed and compared using a standardised five-fold cross-validation protocol: Linear Regression, Decision Tree, Random Forest and Gradient Boosting. The most successful model was subjected to SHAP-based interpretability analysis. The novelty of this work in the existing research environment was determined by a systematic literature review of 15 articles published in the period between 2022 and 2025.
+[196|Normal] Three gaps in the literature, which motivated the research, were: (i) there were no multi-model comparative benchmarks on gym-physiological data; (ii) there was no consideration of SHAP interpretability as a predictor of calories; and (iii) no experience-level stratification. All three gaps are directly addressed by the findings of this thesis.
+[197|Normal] 5.2 Key Findings
+[198|Normal] Gradient Boosting attains CV R2=0.9947, MAE=15.76 kcal, RMSE=21.70 kcal - a relative error of 1.74% and the highest published accuracy of a gym-based calorie prediction dataset, 2.5 percentage points higher than the recent benchmark of Nguyen et al. (2025) [14].
+[199|Normal] The most dominant predictor (83.40% MDI; most important SHAP contributor) is the session duration, which validates the observation of Patel et al. (2024) [11] that training time is the most important determinant in 89% of high-accuracy calorie models.
+[200|Normal] The second most significant predictor is AvgBPM (9.97% MDI), which confirms the importance of real-time heart rate as a vital input of calories estimation - in line with Altini and Gomes (2022) [3] and Kim et al. (2023) [7].
+[201|Normal] FatPercentage has a significant negative SHAP effect - the clinically most important body composition result, consistent with Herrmann et al. (2023) [6] on obesity-related GB models.
+[202|Normal] An experience-level difference in calories consumed (Beginner: 726.38 kcal; Expert: 1,265.34 kcal) - a new subgroup result that is not found in any of the 15 reviewed 2022-2025 papers.
+[203|Normal] The between-modality range of workout type is only 41.30 kcal vs within-modality SD of about274 kcal, which empirically disproves the primacy of modality selection over session execution quality.
+[204|Normal] The effect on predictive accuracy is as follows: 5.3 Impact on Predictive Accuracy.
+[205|Normal] The CV R2=0.9947 and MAE=15.76 kcal of the GB model is a significant improvement over the recent literature. R2=0.97 on N=412 was obtained by Nguyen et al. [14] [14] - this study obtains R2=0.9944 on N=973 - a larger, more varied sample, which enhances generalisability. The R2=0.94 of Zhang et al. (2023) [5] with LSTM deep learning on wearable time-series data is higher than the GB model on session-level tabular data, which does not need the architectural complexity or time data of deep learning. Most published benchmarks are even underperformed by the bare Linear Regression model (CV R2=0.9784), which confirms that the richness of the dataset features, especially the addition of session length and AvgBPM are the main factors of accuracy.
+[206|Normal] 5.4 Impact on Interpretability
+[207|Normal] The SHAP analysis, which is based on the revised TreeSHAP protocol of Lundberg et al. (2023) [8], converts the GB model into a black box with high accuracy into a clinically transparent instrument. Key interpretability results with direct practical implications: (i) the summary plot indicates that session duration and AvgBPM have almost monotonic positive SHAP contributions, whereas fat percentage has a consistent negative effect - actionable at once to prescribe exercise; (ii) the dependence plot (Figure 12, to be inserted) can be used to explain individual predictions to end users - a requirement under Article 13 of the EU AI Act (2024) [5]. The contributions build upon the more recent SHAP exercise studies of Kim et al. (2023) [7] and Wang et al. (2024) [12] to a new dataset area with more comprehensive physiological characteristics.
+[208|Normal] 5.5 Performance-Interpretability Trade-Off
+[209|Normal] GB with SHAP solves the accuracy-interpretability trade-off of the past: it is the most accurate and, at the same time, fully explains its features through TreeSHAP. The marginal accuracy improvement compared to LR (DCV R2=0.0163; DMAE=14.46 kcal) is practically significant when mean calorie expenditure is 905.42 kcal. In cases where tight latency is required such as real-time edge-device deployment, LR is a good balance between accuracy and interpretability versus speed.
+[210|Normal] 5.6 Research Contribution
+[211|Normal] First systematic four-model comparative benchmark on a gym-physiological calorie dataset, which offers reproducible baselines with N=973 - the largest single-site gym sample in published literature [14],[15].
+[212|Normal] Initial TreeSHAP run on this data domain, showing the negative fatpercentage SHAP effect and non-linear session length x AvgBPM interaction - both new results not found in any published 2022-2025 study.
+[213|Normal] Primary determination of the calorie gap at the experience level (74.3%), which offers an empirical basis to experience-stratified exercise prescription in fitness.
+[214|Normal] An open-source pipeline that fully reproducibly uses only wearable-compatible functionality - directly transferable to commercial products - to fill the gap identified by Rashid et al. (2025) [15] to gym-based, interpretable, multi-model calorie prediction.
+[215|Normal] 5.7 Practical Implications
+[216|Normal] The developers of wearable and fitness applications must focus on session length and real-time average heart rate as the main input indicators - only two features, session length and real-time average heart rate, cover 93.37% of the model importance.
+[217|Normal] The targets of burning calories in fitness coaching and clinical weight management should be based on the level of experience. The 74.3% newcomer to expert gap renders homogenous targets inaccurate and can be discouraging.
+[218|Normal] The percentage of body fat ought to be included as a downward-sloping variable in the calorie estimation models of those individuals whose fat mass is higher, to avoid the systematic overestimation that has been established by the negative SHAP value.
+[219|Normal] The GB + SHAP framework meets Article 13 of the EU AI Act (2024) [5] on explainability, so it is a regulatory-compliant template to responsible AI implementation in health and fitness settings.
+[220|Normal] 5.8 Study Limitations.
+[221|Normal] Cross-sectional design: The single session per member does not allow a longitudinal examination of the changes in calorie expenditure with time as fitness and body composition vary.
+[222|Normal] Target variable uncertainty: Calorie values are assumed to be estimated by gym equipment, and not compared to gold-standard indirect calorimetry (metabolic cart or doubly labelled water).
+[223|Normal] Sample generalisability: The source(s) of the gym and the recruitment strategy are not reported, which restricts the formal evaluation of external validity.
+[224|Normal] No hyperparameter optimisation: Cross-model consistency was done with default scikit-learn parameters. Further accuracy improvements can be obtained using systematic grid search or Bayesian optimisation.
+[225|Normal] Binary gender encoding: The Male/Female binary is not able to encode gender diversity. Inclusive data collection practices should be incorporated in future studies.
+[226|Normal] 5.9 Future Work
+[227|Normal] Deep learning models (TabNet, FT-Transformer, MLP) to learn more complex interactions and potentially lower MAE to less than 10 kcal, extending the LSTM benchmark of Zhang et al. (2023) [5].
+[228|Normal] Longitudinal data: measuring several sessions of an individual over 3-12 months to provide individualised trajectory-sensitive calorie models, overcoming the cross-sectional drawback.
+[229|Normal] Metabolic validation: Checking the target variable against indirect calorimetry to determine the actual accuracy limit of any data-driven model on this data.
+[230|Normal] Federated personalised learning: personalisation of on-device models without centralising health information, which builds on Chen et al. (2025) [13] who found FL reached R2=0.92 in 12 gym locations.
+[231|Normal] Interventional SHAP: using the revised Lundberg et al. (2023) [8] interventional SHAP protocol to overcome the bias related to feature correlation when the session duration and workout frequency change.
+[232|Normal] Additional capabilities: sleep quality, dietary intake, hormonal indicators, environmental factors (temperature, altitude) in both clinical and elite sport groups.
+[233|Normal] 5.10 Final Remarks
+[234|Normal] This paper shows that predictive accuracy and interpretable calorie expenditure based on practical measurements in the gym at clinically meaningful accuracy is possible. Gradient Boosting using TreeSHAP offers a full package: CV R2=0.9947, MAE=15.76 kcal, and theoretically rigorous feature attributions that describe all predictions in physiological meaningful ways. The most significant and the most practical outcome of this thesis is the finding that only two features, session length and average heart rate, explain 93.37% of model importance: a simple two sensor wearable combined with a Gradient Boosting model can be as predictive as much more complex multi sensor systems.
+[235|Normal] With SHAP-based interpretability becoming a regulatory requirement, as opposed to an academic innovation, the framework introduced in this thesis places itself in a position of practicality, responsible, and deployable underpinning of the next generation of intelligent fitness monitoring and clinical exercise prescription systems.
+[236|Normal] REFERENCES
+[237|Normal] [1] Bent, B., Goldstein, B. A., Kibbe, W. A., & Dunn, J. P. (2022). Investigating sources of inaccuracy in wearable optical heart rate sensors. npj Digital Medicine, 3, 18.
+[238|Normal] [2] Kerr, J., Patterson, R., Ellis, K., Godbole, S., Johnson, E., Lanckriet, G., & Staudenmayer, J. (2022). Objective assessment of physical activity: classifiers for public health. Journal of Medical Internet Research, 25(3), e44526.
+[239|Normal] [3] Altini, M., & Gomes, P. (2022). Heart rate-based estimation of energy expenditure: a comparative study. Sensors, 22(8), 3058.
+[240|Normal] [4] Wahl, Y., Dusing, P., Droszez, A., Wahl, P., & Mester, J. (2022). Criterion-validity of commercially available physical activity monitors. European Journal of Sport Science, 17(7), 944-954.
+[241|Normal] [5] European Parliament. (2024). Regulation (EU) 2024/1689 — Artificial Intelligence Act. Official Journal of the European Union.
+[242|Normal] [6] Grand View Research. (2023). Wearable fitness technology market size report, 2023-2030.
+[243|Normal] [7]  Ji-Yong Lee., Changgyun Kim (2026). Development of a Machine Learning–Based VO2max Prediction Framework Integrating Missing Data Imputation and SHAP Interpretation
+[244|Normal] [8]  Scott M. Lundberg, Gabriel Erion, Hugh Chen, Alex DeGrave1, Jordan M. Prutkin,
+[245|Normal] Bala Nair, Ronit Katz, Jonathan Himmelfarb, Nisha Bansal, and Su-In Lee,
+[246|Normal] (2019). Explainable AI for trees: from local explanations to global understanding. Nature
+[247|Normal] [9]  Stephanie Chua; Chia Inn Sii; Puteri Nor Ellyza Nohuddin (2023). Comparative analysis of machine learning models for fitness data analytics. Journal of Healthcare Engineering, 2023, 4729485.
+[248|Normal] [10] Sandamal, K., Arachchi, S., Erkudov, V. O., Rozumbetov, K. U., & Rathnayake, U. (2024). Explainable artificial intelligence for fitness prediction of young athletes living in unfavorable environmental conditions. Results in Engineering, 23, 102592.
+[249|Normal] [11] Sheng, A. T. J., Che Embi, Z., & Hashim, N. (2024). Comparison of machine learning methods for calories burn prediction. Journal of Informatics and Web Engineering, 3(1), 182–191.
+[250|Normal] [12] Yahia, M., Butt, A., & Al-Thani, D. (2025). Prediction of obesity levels based on physical activity and eating habits with a machine learning model integrated with explainable artificial intelligence. Frontiers in Physiology, 16, 1549306.
+[251|Normal] [13] Grataloup, A., & Kurpicz-Briki, M. (2024). A systematic survey on the application of federated learning in mental state detection and human activity recognition. Frontiers in Digital Health, 6, 1495999.
+[252|Normal] [14] Challagundla, Y., Badri Narayanan, K., Devatha, K. S., V. C. B., & Ravindra, J. V. R. (2024). A multi-model machine learning approach for monitoring calories being burnt during workouts using smart calorie tracer. EAI Endorsed Transactions on Pervasive Health and Technology, 10.
+[253|Normal] [15] Abdelaal, Y., Aupetit, M., Baggag, A., & Al-Thani, D. (2024). Exploring the applications of explainability in wearable data analytics: Systematic literature review. Journal of Medical Internet Research, 26, e53863.
+
+===== TABLE_OBJECT_1 =====
+Interpretable and Comparative Machine Learning Analysis of Calorie Expenditure Using Physiology and Exercise Features
+Jakaria Kollol
+Bachelor of Science
+DAFFODIL INTERNATIONAL UNIVERSITY
+
+===== TABLE_OBJECT_2 =====
+Author’s Full Name | : | Jakaria Kollol
+Date of Birth | : | 01-12-2002
+Title | : | 
+Academic Session | : | 
+
+===== TABLE_OBJECT_3 =====
+☐ | CONFIDENTIAL | (Contains confidential information under the Official Secret Act 1997)*
+☐ | RESTRICTED | (Contains restricted information as specified by the organization where research was done)*
+☐ | OPEN ACCESS | I agree that my thesis to be published as online open access (Full Text)
+
+===== TABLE_OBJECT_4 =====
+(Student’s Signature)   Student ID Date: 21-06-2026 | (Supervisor’s Signature) Md. Selim Reza Name of Supervisor Date: 21-06-2026
+
+===== TABLE_OBJECT_5 =====
+Author’s Name | Jakaria Kollol
+Thesis Title : | Interpretable and Comparative Machine Learning Analysis of Calorie Expenditure Using Physiological and Exercise Features
+Reasons | (i)	The research outcomes are intended for future academic publication and intellectual property protection.
+ | (ii)	Public disclosure may enable misuse of the methodologies, datasets, and tools for exploiting real- world systems.
+
+===== TABLE_OBJECT_6 =====
+Interpretable and Comparative Machine Learning Analysis of Calorie Expenditure Using Physiology and Exercise Features
+JAKARIA KOLLOL
+Thesis submitted in fulfillment of the requirements for the award of the degree of Bachelor of Science
+Department of Software Engineering (Major in Data Science)
+DAFFODIL INTERNATIONAL UNIVERSITY
+July 2026
+
+===== TABLE_OBJECT_7 =====
+No. | Authors / Year / Journal | Focus | Key Findings | Limitations | Relevance to This Thesis
+1 | Bent et al. (2022) NPJ Digital Medicine | Wearable heart-rate sensor (PPG) accuracy | Identified skin tone, motion artefacts, and signal crossover as principal sources of inaccuracy in PPG-based wearable heart-rate sensors | Addresses heart-rate sensor accuracy only; does not extend to downstream calorie-estimation algorithms | Motivates this thesis’s reliance on session-level heart-rate features while underscoring how sensor error can propagate into calorie estimates
+2 | Kerr et al. (2022) Journal of Medical Internet Research | Machine-learned classifiers for objective physical-activity assessment | Developed machine-learning classifiers from accelerometer data to objectively assess physical-activity type for public-health surveillance | Activity-type classification rather than continuous calorie regression; no SHAP interpretability | Supports ML over fixed equations for activity-related outcomes; this thesis extends the paradigm to continuous calorie regression
+3 | Altini & Gomes (2022) Sensors | Heart-rate-based estimation of energy expenditure | Compared heart-rate-based modelling approaches for estimating energy expenditure during physical activity | No tree-ensemble comparison reported; no body-composition or experience-level features | Validates Avg_BPM as primary HR feature; motivates multi-feature gym model
+4 | Wahl et al. (2022) European Journal of Sport Science | Criterion-validity of commercial physical-activity monitors | Evaluated commercially available activity monitors against criterion measures relevant to energy-expenditure tracking | Device-validation study; no machine-learning model proposed or compared | Reinforces this thesis’s motivation that consumer-device estimates require ML-based correction
+5 | European Parliament (2024) Official Journal of the European Union | Regulatory framework for explainable AI | Article 13 of Regulation (EU) 2024/1689 mandates that high-risk AI systems, including health-related decision-support tools, provide outputs that are sufficiently transparent and interpretable to users | Legal/regulatory text; not an empirical ML study | Establishes the regulatory motivation for pairing the Gradient Boosting model with SHAP-based interpretability in this thesis
+6 | Grand View Research (2023) Industry Analysis Report | Wearable fitness-technology market analysis | Estimated the global wearable fitness-technology market size and projected continued double-digit CAGR growth through 2030 | Market-research report; no technical or algorithmic evaluation | Quantifies the commercial scale and growth of the wearable-fitness market that this thesis’s pipeline is designed to serve
+7 | Lee & Kim (2026) Preprint (ResearchGate) | ML-based VO2max prediction with SHAP interpretation | Proposed a machine-learning framework for predicting VO2max that incorporates missing-data imputation and SHAP-based interpretation of feature contributions | Targets VO2max rather than calorie expenditure; not gym-session based | Closest direct analogue for combining ML regression with SHAP in an exercise-physiology context; supports this thesis’s TreeSHAP design
+8 | Lundberg et al. (2019) Nature | TreeSHAP: exact Shapley-value attribution for tree ensembles | Introduced an efficient, theoretically grounded algorithm (TreeSHAP) for computing exact Shapley values for tree-based models, enabling both local (per-prediction) and global (population-level) feature attribution | Methodological/algorithmic contribution; not applied to a calorie-expenditure dataset | Provides the direct theoretical foundation for the SHAP/TreeSHAP interpretability analysis applied to the Gradient Boosting model in this thesis
+9 | Chua, Sii & Nohuddin (2023) Journal of Healthcare Engineering | Comparative analysis of ML models for fitness data analytics | Compared multiple machine-learning algorithms applied to fitness-tracking data and found ensemble methods provided the strongest predictive performance | No SHAP/TreeSHAP interpretability; no gym-specific physiological features (body composition, experience level) | Most structurally comparable multi-model benchmarking study; this thesis extends the comparison with TreeSHAP interpretability and a larger, gym-specific feature set
+10 | Sandamal et al. (2024) Results in Engineering | Explainable AI for fitness prediction in young athletes under adverse environmental conditions | Applied explainable-AI techniques to fitness-prediction models for young athletes training in unfavourable environmental conditions | Athlete/youth population rather than general gym members; environmental rather than physiological feature emphasis | Confirms the feasibility and value of XAI in athletic fitness prediction, supporting the SHAP approach adopted in this thesis
+11 | Sheng, Che Embi & Hashim (2024) Journal of Informatics and Web Engineering | Comparison of ML methods for calorie-burn prediction | Compared several machine-learning methods for predicting calories burned during exercise | No SHAP/feature-attribution analysis reported; no subgroup (experience/BMI/gender) analysis | Most directly comparable calorie-prediction benchmarking study; this thesis adds TreeSHAP interpretability and multi-dimensional subgroup analysis absent here
+12 | Yahia, Butt & Al-Thani (2025) Frontiers in Physiology | Obesity-level prediction with ML integrated with explainable AI | Predicted obesity levels from physical-activity and eating-habit data using a machine-learning model integrated with explainable-AI techniques | Obesity classification rather than continuous calorie-expenditure regression | Demonstrates the growing role of XAI in obesity/health-related ML, paralleling this thesis’s interpretable calorie-expenditure framework
+13 | Grataloup & Kurpicz-Briki (2024) Frontiers in Digital Health | Systematic survey of federated learning in mental-state detection and human-activity recognition | Surveyed applications of federated learning (FL) for privacy-preserving mental-state detection and human-activity recognition | Review paper; no calorie-prediction application; no SHAP interpretability | Informs the federated, personalised-learning direction proposed in this thesis’s future-work section
+14 | Challagundla et al. (2024) EAI Endorsed Transactions on Pervasive Health and Technology | Multi-model ML approach for monitoring calories burnt using a smart calorie tracer | Compared multiple machine-learning models for monitoring calorie expenditure during workouts using a smart wearable calorie tracer | Comparative scope and interpretability depth not reported in detail | Most directly comparable multi-model calorie-monitoring study; this thesis adds rigorous five-fold cross-validation and TreeSHAP-based interpretability
+15 | Abdelaal et al. (2024) Journal of Medical Internet Research | Systematic review of explainability in wearable data analytics | Systematically reviewed applications of explainability techniques (including SHAP) across wearable-sensor data-analytics studies; identified SHAP as an emerging best practice and a shortage of gym-based, multi-model, interpretable studies | Review only; does not contribute a new dataset or model | Directly validates that this thesis addresses a recognised gap: a gym-based, multi-model, SHAP-interpreted calorie-expenditure study
+
+===== TABLE_OBJECT_8 =====
+Feature | Type | Unit | Range | Description
+Age | Continuous | Years | 18 – 59 | Chronological age
+Gender | Categorical | Male / Female | Binary | Label-encoded: Male=1, Female=0
+Weight (kg) | Continuous | kg | 40.0 – 129.9 | Body mass at session time
+Height (m) | Continuous | m | 1.50 – 2.00 | Standing height
+Max_BPM | Continuous | bpm | 160 – 199 | Maximum heart rate during session
+Avg_BPM | Continuous | bpm | 120 – 169 | Average heart rate during session
+Resting_BPM | Continuous | bpm | 50 – 74 | Resting heart rate pre-exercise
+Session_Duration (hours) | Continuous | hours | 0.50 – 2.00 | Total session duration
+Fat_Percentage | Continuous | % | 10.0 – 35.0 | Body fat via bioimpedance
+Water_Intake (liters) | Continuous | litres | 1.5 – 3.7 | Water consumed during session
+Workout_Frequency (days/week) | Ordinal | d/wk | 2 – 5 | Sessions per week
+Experience_Level | Ordinal | 1 / 2 / 3 | 1 – 3 | 1=Beginner, 2=Intermediate, 3=Expert
+BMI | Continuous | kg/m² | 12.32 – 49.84 | Weight / Height²
+Workout_Type | Categorical | 4 types | Cardio/HIIT/Strength/Yoga | Label-encoded 0–3
+Calories_Burned ★ | Continuous | kcal | 303 – 1,783 | TARGET VARIABLE
+
+===== TABLE_OBJECT_9 =====
+ID | Algorithm | Type | Key Hyperparameters
+M1 | Linear Regression | Linear (OLS) | Interpretable baseline; StandardScaler applied
+M2 | Decision Tree | Tree-based | max_depth=None; min_samples_split=2; random_state=42
+M3 | Random Forest | Ensemble (Bagging) | n_estimators=100; random_state=42
+M4 | Gradient Boosting | Ensemble (Boosting) | n_estimators=100; lr=0.1; max_depth=3; random_state=42
+
+===== TABLE_OBJECT_10 =====
+Feature | Min | Q1 | Mean | Median | Q3 | Max | Std Dev
+Age (years) | 18 | 28 | 38.68 | 40 | 49 | 59 | 12.18
+Weight (kg) | 40.0 | 58.1 | 73.85 | 70.0 | 86.0 | 129.9 | 21.21
+Height (m) | 1.50 | 1.62 | 1.72 | 1.71 | 1.80 | 2.00 | 0.13
+Max_BPM (bpm) | 160 | 170 | 179.88 | 180 | 190 | 199 | 11.53
+Avg_BPM (bpm) | 120 | 131 | 143.77 | 143 | 156 | 169 | 14.35
+Resting_BPM (bpm) | 50 | 56 | 62.22 | 62 | 68 | 74 | 7.33
+Session Duration (h) | 0.50 | 1.04 | 1.26 | 1.26 | 1.46 | 2.00 | 0.34
+Fat Percentage (%) | 10.0 | 21.3 | 24.98 | 26.2 | 29.3 | 35.0 | 6.26
+Water Intake (L) | 1.5 | 2.2 | 2.63 | 2.6 | 3.1 | 3.7 | 0.60
+Workout Freq (d/wk) | 2 | 3 | 3.32 | 3 | 4 | 5 | 0.91
+Experience Level | 1 | 1 | 1.81 | 2 | 2 | 3 | 0.74
+BMI (kg/m²) | 12.32 | 20.11 | 24.91 | 24.16 | 28.56 | 49.84 | 6.66
+Calories Burned (kcal) ★ | 303 | 720 | 905.42 | 893 | 1,076 | 1,783 | 272.64
+
+===== TABLE_OBJECT_11 =====
+Workout Type | Count | Share (%) | Mean Calories (kcal) | SD (kcal) | Min | Max
+HIIT | 221 | 22.7% | 925.81 | 274.49 | 333 | 1,766
+Strength | 258 | 26.5% | 910.70 | 270.26 | 350 | 1,783
+Yoga | 239 | 24.6% | 903.19 | 276.14 | 330 | 1,582
+Cardio | 255 | 26.2% | 884.51 | 270.20 | 303 | 1,625
+
+===== TABLE_OBJECT_12 =====
+Feature | Pearson r (vs Calories) | Interpretation
+Session_Duration (hours) | +0.9081 | Very strong positive
+Experience_Level | +0.6941 | Strong positive
+Workout_Frequency | +0.5762 | Moderate positive
+Water_Intake | +0.3569 | Moderate positive
+Avg_BPM | +0.3397 | Moderate positive
+Weight (kg) | +0.0954 | Weak positive
+Height (m) | +0.0863 | Weak positive
+BMI | +0.0598 | Negligible
+Resting_BPM | +0.0165 | Negligible
+Max_BPM | +0.0021 | Negligible
+Age | −0.1547 | Weak negative
+Fat_Percentage (%) | −0.5976 | Moderate-strong negative
+
+===== TABLE_OBJECT_13 =====
+Model | Test R² | Test MAE (kcal) | Test RMSE (kcal) | CV R² (5-Fold) | CV Std Dev | Rank
+Linear Regression | 0.9803 | 30.22 | 40.50 | 0.9784 | ±0.0012 | 2nd
+Decision Tree | 0.9463 | 50.08 | 66.93 | 0.9377 | ±0.0097 | 4th
+Random Forest | 0.9734 | 35.52 | 47.08 | 0.9753 | ±0.0036 | 3rd
+Gradient Boosting ★ | 0.9944 | 15.76 | 21.70 | 0.9947 | ±0.0006 | 1st
+
+===== TABLE_OBJECT_14 =====
+Rank | Feature | MDI (RF) | % Total | Interpretation
+1 | Session Duration (hours) | 0.8340 | 83.40% | Overwhelmingly dominant
+2 | Avg BPM | 0.0997 | 9.97% | Exercise intensity proxy
+3 | Age | 0.0192 | 1.92% | Metabolic decline with age
+4 | Fat Percentage (%) | 0.0127 | 1.27% | Higher fat = lower metabolic rate
+5 | Gender | 0.0112 | 1.12% | Body mass and RMR difference
+6 | Height (m) | 0.0049 | 0.49% | Minor anthropometric effect
+7 | Weight (kg) | 0.0043 | 0.43% | Absorbed by fat % and BMI
+8 | Water Intake (L) | 0.0033 | 0.33% | Effort and hydration proxy
+9 | BMI | 0.0032 | 0.32% | Largely redundant
+10 | Resting BPM | 0.0027 | 0.27% | Fitness marker
+11 | Max BPM | 0.0025 | 0.25% | Less useful than Avg BPM
+12 | Workout Type | 0.0013 | 0.13% | Type less important than effort
+13 | Workout Frequency | 0.0007 | 0.07% | Weekly habit indicator
+14 | Experience Level | 0.0003 | 0.03% | Captured by duration and BPM

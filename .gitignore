@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+build/
+.next/
+out/
+
+# env
+.env
+.env.local
+.env.*.local
+server/.env
+web/.env.local
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# prisma
+server/prisma/migrations/dev.db*
+server/prisma/*.db
+server/prisma/*.db-journal
+
+# os
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/

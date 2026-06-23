@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: gadgethub-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gadgethub
+      POSTGRES_PASSWORD: gadgethub
+      POSTGRES_DB: gadgethub
+    ports:
+      - "5432:5432"
+    volumes:
+      - gadgethub_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gadgethub -d gadgethub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  gadgethub_pgdata:

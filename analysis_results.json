@@ -1,0 +1,295 @@
+{
+  "desc": {
+    "N": {
+      "Age": 973.0,
+      "Weight (kg)": 973.0,
+      "Height (m)": 973.0,
+      "Max_BPM": 973.0,
+      "Avg_BPM": 973.0,
+      "Resting_BPM": 973.0,
+      "Session_Duration (hours)": 973.0,
+      "Fat_Percentage": 973.0,
+      "Water_Intake (liters)": 973.0,
+      "Workout_Frequency (days/week)": 973.0,
+      "Experience_Level": 973.0,
+      "BMI": 973.0,
+      "Calories_Burned": 973.0
+    },
+    "Min": {
+      "Age": 18.0,
+      "Weight (kg)": 40.0,
+      "Height (m)": 1.5,
+      "Max_BPM": 160.0,
+      "Avg_BPM": 120.0,
+      "Resting_BPM": 50.0,
+      "Session_Duration (hours)": 0.5,
+      "Fat_Percentage": 10.0,
+      "Water_Intake (liters)": 1.5,
+      "Workout_Frequency (days/week)": 2.0,
+      "Experience_Level": 1.0,
+      "BMI": 12.32,
+      "Calories_Burned": 303.0
+    },
+    "Max": {
+      "Age": 59.0,
+      "Weight (kg)": 129.9,
+      "Height (m)": 2.0,
+      "Max_BPM": 199.0,
+      "Avg_BPM": 169.0,
+      "Resting_BPM": 74.0,
+      "Session_Duration (hours)": 2.0,
+      "Fat_Percentage": 35.0,
+      "Water_Intake (liters)": 3.7,
+      "Workout_Frequency (days/week)": 5.0,
+      "Experience_Level": 3.0,
+      "BMI": 49.84,
+      "Calories_Burned": 1783.0
+    },
+    "Mean": {
+      "Age": 38.68345323741007,
+      "Weight (kg)": 73.85467625899281,
+      "Height (m)": 1.7225796505652622,
+      "Max_BPM": 179.88386433710176,
+      "Avg_BPM": 143.76670092497432,
+      "Resting_BPM": 62.223021582733814,
+      "Session_Duration (hours)": 1.2564234326824255,
+      "Fat_Percentage": 24.97677286742035,
+      "Water_Intake (liters)": 2.626618705035971,
+      "Workout_Frequency (days/week)": 3.3216855087358685,
+      "Experience_Level": 1.8098663926002057,
+      "BMI": 24.91212744090442,
+      "Calories_Burned": 905.4224049331963
+    },
+    "Median": {
+      "Age": 40.0,
+      "Weight (kg)": 70.0,
+      "Height (m)": 1.71,
+      "Max_BPM": 180.0,
+      "Avg_BPM": 143.0,
+      "Resting_BPM": 62.0,
+      "Session_Duration (hours)": 1.26,
+      "Fat_Percentage": 26.2,
+      "Water_Intake (liters)": 2.6,
+      "Workout_Frequency (days/week)": 3.0,
+      "Experience_Level": 2.0,
+      "BMI": 24.16,
+      "Calories_Burned": 893.0
+    },
+    "SD": {
+      "Age": 12.180927866987108,
+      "Weight (kg)": 21.20750049840716,
+      "Height (m)": 0.1277198946072169,
+      "Max_BPM": 11.525685962379304,
+      "Avg_BPM": 14.345101439108827,
+      "Resting_BPM": 7.327059908996755,
+      "Session_Duration (hours)": 0.3430334803899635,
+      "Fat_Percentage": 6.259418834269054,
+      "Water_Intake (liters)": 0.600171936561324,
+      "Workout_Frequency (days/week)": 0.9130469699343228,
+      "Experience_Level": 0.7396927419551093,
+      "BMI": 6.660879393631093,
+      "Calories_Burned": 272.6415164522588
+    }
+  },
+  "corrs": [
+    [
+      "Age",
+      -0.15467875992928604
+    ],
+    [
+      "Weight (kg)",
+      0.0954434730121706
+    ],
+    [
+      "Height (m)",
+      0.0863480510749078
+    ],
+    [
+      "Max_BPM",
+      0.002090015918534391
+    ],
+    [
+      "Avg_BPM",
+      0.3396586672302218
+    ],
+    [
+      "Resting_BPM",
+      0.016517950741928213
+    ],
+    [
+      "Session_Duration (hours)",
+      0.9081403755270124
+    ],
+    [
+      "Fat_Percentage",
+      -0.597615247650798
+    ],
+    [
+      "Water_Intake (liters)",
+      0.35693068300463865
+    ],
+    [
+      "Workout_Frequency (days/week)",
+      0.5761501254548654
+    ],
+    [
+      "Experience_Level",
+      0.6941294479312868
+    ],
+    [
+      "BMI",
+      0.05976082614350587
+    ]
+  ],
+  "models": {
+    "Linear Regression": {
+      "R2": 0.9802805463995385,
+      "MAE": 30.033086283321747,
+      "RMSE": 40.55978207837804,
+      "CV": 0.9783128518952257,
+      "CVsd": 0.0012404786188978337,
+      "model": null
+    },
+    "Decision Tree": {
+      "R2": 0.9433462749909638,
+      "MAE": 51.723076923076924,
+      "RMSE": 68.74837061006218,
+      "CV": 0.9391204628900409,
+      "CVsd": 0.004999216995244885,
+      "model": null
+    },
+    "Random Forest": {
+      "R2": 0.9727455321221942,
+      "MAE": 36.284358974358966,
+      "RMSE": 47.683379510459005,
+      "CV": 0.975344399452668,
+      "CVsd": 0.0037961148851471897,
+      "model": null
+    },
+    "Gradient Boosting": {
+      "R2": 0.9942493483204597,
+      "MAE": 15.690254125932062,
+      "RMSE": 21.903156480704993,
+      "CV": 0.9946178249924991,
+      "CVsd": 0.0006155484216193221,
+      "model": null
+    }
+  },
+  "mdi": [
+    [
+      "Session_Duration (hours)",
+      0.8341389186661723
+    ],
+    [
+      "Avg_BPM",
+      0.09985982320217629
+    ],
+    [
+      "Fat_Percentage",
+      0.012597527225251426
+    ],
+    [
+      "Age",
+      0.019293433445102415
+    ],
+    [
+      "Gender",
+      0.01126546979942905
+    ],
+    [
+      "Weight (kg)",
+      0.004232713086805576
+    ],
+    [
+      "Water_Intake (liters)",
+      0.0033013994462645
+    ],
+    [
+      "Height (m)",
+      0.004869512388083656
+    ],
+    [
+      "Resting_BPM",
+      0.0026330397640131047
+    ],
+    [
+      "BMI",
+      0.003195543700003328
+    ],
+    [
+      "Max_BPM",
+      0.0024870209967229303
+    ],
+    [
+      "Workout_Type",
+      0.0012054057282172052
+    ],
+    [
+      "Experience_Level",
+      0.00023127187860802018
+    ],
+    [
+      "Workout_Frequency (days/week)",
+      0.0006889206731500615
+    ]
+  ],
+  "gbi": [
+    [
+      "Session_Duration (hours)",
+      0.8076399378045026
+    ],
+    [
+      "Avg_BPM",
+      0.11120998295609257
+    ],
+    [
+      "Fat_Percentage",
+      0.0353342960784752
+    ],
+    [
+      "Age",
+      0.02691868035164019
+    ],
+    [
+      "Gender",
+      0.017513516737628496
+    ],
+    [
+      "Weight (kg)",
+      0.0009632129608689074
+    ],
+    [
+      "Water_Intake (liters)",
+      0.00022708760231103094
+    ],
+    [
+      "Height (m)",
+      7.571595486852373e-05
+    ],
+    [
+      "Resting_BPM",
+      5.0219967213818777e-05
+    ],
+    [
+      "BMI",
+      2.6649999660855673e-05
+    ],
+    [
+      "Max_BPM",
+      2.009849230701525e-05
+    ],
+    [
+      "Workout_Type",
+      8.293568897023758e-06
+    ],
+    [
+      "Experience_Level",
+      6.391048774225184e-06
+    ],
+    [
+      "Workout_Frequency (days/week)",
+      5.916476759492407e-06
+    ]
+  ],
+  "N": 973
+}

@@ -1,0 +1,269 @@
+// GadgetHub schema
+// Generator + datasource
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============ ENUMS ============
+enum ProductType {
+  NEW
+  PRE_OWNED
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+  OUT_OF_STOCK
+}
+
+enum ConditionGrade {
+  MINT
+  EXCELLENT
+  GOOD
+  FAIR
+}
+
+enum TestResult {
+  PASS
+  WARN
+  FAIL
+  NOT_APPLICABLE
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  AUTHORIZED
+  PAID
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+// ============ PRODUCT (shared root) ============
+model Product {
+  id          String        @id @default(cuid())
+  type        ProductType
+  status      ProductStatus @default(DRAFT)
+  name        String
+  slug        String        @unique
+  brand       String
+  model       String
+  category    String
+  description String        @db.Text
+  basePrice   Decimal       @db.Decimal(10, 2)
+  currency    String        @default("USD")
+  images      String[]
+  tags        String[]
+
+  newDetail      NewProductDetail?
+  preownedDetail PreownedProductDetail?
+  testingRecords TestingRecord[]
+  priceHistory   PriceHistory[]
+  orderItems     OrderItem[]
+  cartItems      CartItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([type, status])
+  @@index([category])
+  @@index([brand])
+}
+
+// ============ NEW PRODUCT SPECIFICS ============
+model NewProductDetail {
+  id                String  @id @default(cuid())
+  product           Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId         String  @unique
+  sku               String  @unique
+  stockQuantity     Int     @default(0)
+  reorderThreshold  Int     @default(5)
+  lowStockAlertSent Boolean @default(false)
+  msrp              Decimal? @db.Decimal(10, 2)
+  warrantyMonths    Int     @default(12)
+  // Upsell tiers, e.g. [{"months": 24, "priceUsd": 99}, {"months": 36, "priceUsd": 179}]
+  warrantyOptions Json @default("[]")
+  isFeatured   Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ============ PRE-OWNED PRODUCT SPECIFICS ============
+model PreownedProductDetail {
+  id                 String         @id @default(cuid())
+  product            Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId          String         @unique
+  imeiOrSerial       String         @unique
+  conditionGrade     ConditionGrade
+  conditionScore     Float
+  originalRetail     Decimal        @db.Decimal(10, 2)
+  currentPrice       Decimal        @db.Decimal(10, 2)
+  depreciationFactor Float          @default(1.0)
+  isSold             Boolean        @default(false)
+  gradedBy           String?
+  gradedAt           DateTime?
+  gradingNotes       String?        @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([conditionGrade])
+  @@index([isSold])
+}
+
+// ============ TESTING HISTORY ============
+model TestingRecord {
+  id        String       @id @default(cuid())
+  product   Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId String
+  category  String
+  testName  String
+  result    TestResult
+  measuredValue String?
+  notes     String? @db.Text
+  testedBy  String?
+  testedAt  DateTime @default(now())
+
+  @@index([productId])
+}
+
+// ============ PRICING AUDIT TRAIL ============
+model PriceHistory {
+  id           String  @id @default(cuid())
+  product      Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId    String
+  previousPrice Decimal @db.Decimal(10, 2)
+  newPrice     Decimal @db.Decimal(10, 2)
+  reason       String
+  changedBy    String?
+  changedAt    DateTime @default(now())
+
+  @@index([productId])
+}
+
+// ============ USERS & ADDRESSES ============
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  fullName     String
+  role         UserRole  @default(CUSTOMER)
+  phone        String?
+  isActive     Boolean   @default(true)
+  addresses    Address[]
+  cart         Cart?
+  orders       Order[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([email])
+}
+
+model Address {
+  id         String  @id @default(cuid())
+  user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+  label      String
+  line1      String
+  line2      String?
+  city       String
+  state      String?
+  postalCode String
+  country    String  @default("US")
+  isDefault  Boolean @default(false)
+
+  @@index([userId])
+}
+
+// ============ CART ============
+model Cart {
+  id        String     @id @default(cuid())
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String     @unique
+  items     CartItem[]
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  cartId    String
+  product   Product  @relation(fields: [productId], references: [id])
+  productId String
+  quantity  Int      @default(1)
+  addedAt   DateTime @default(now())
+
+  @@unique([cartId, productId])
+}
+
+// ============ ORDERS (with snapshot items) ============
+model Order {
+  id             String        @id @default(cuid())
+  orderNumber    String        @unique
+  user           User          @relation(fields: [userId], references: [id])
+  userId         String
+  status         OrderStatus   @default(PENDING_PAYMENT)
+  paymentStatus  PaymentStatus @default(PENDING)
+  paymentMethod  String?
+  paymentRef     String?
+  subtotal       Decimal       @db.Decimal(10, 2)
+  discount       Decimal       @db.Decimal(10, 2) @default(0)
+  tax            Decimal       @db.Decimal(10, 2) @default(0)
+  shipping       Decimal       @db.Decimal(10, 2) @default(0)
+  total          Decimal       @db.Decimal(10, 2)
+  currency       String        @default("USD")
+  shippingAddress Json
+  billingAddress  Json?
+  notes          String?       @db.Text
+  items          OrderItem[]
+
+  placedAt   DateTime?
+  paidAt     DateTime?
+  shippedAt  DateTime?
+  deliveredAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+model OrderItem {
+  id               String  @id @default(cuid())
+  order            Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId          String
+  product          Product @relation(fields: [productId], references: [id])
+  productId        String
+  // Snapshots — historical orders never mutate.
+  productName      String
+  productType      String
+  quantity         Int     @default(1)
+  unitPrice        Decimal @db.Decimal(10, 2)
+  warrantySelected Json?
+  conditionSnapshot String?
+  lineTotal        Decimal @db.Decimal(10, 2)
+
+  @@index([orderId])
+}
