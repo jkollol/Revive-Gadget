@@ -53,15 +53,20 @@ export default function Catalog({ initial, filters }: CatalogProps) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">
+      <div className="reveal mb-8 border-b border-[var(--border)] pb-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">
+          ◆ Catalog
+        </p>
+        <h1 className="section-title mt-2 text-[var(--fg)]">
           {filters.type === 'PRE_OWNED'
             ? 'Pre-owned gadgets'
             : filters.type === 'NEW'
               ? 'New gadgets'
               : 'All products'}
         </h1>
-        <p className="text-sm text-slate-600">{data.pagination.total} items</p>
+        <p className="mt-1 text-sm text-[var(--fg-dim)]">
+          <span className="tabular font-semibold text-[var(--fg)]">{data.pagination.total}</span> items
+        </p>
       </div>
 
       <div className="flex flex-col gap-6 lg:flex-row">
@@ -143,14 +148,19 @@ export default function Catalog({ initial, filters }: CatalogProps) {
           </div>
 
           {loading ? (
-            <p className="py-16 text-center text-slate-500">Loading…</p>
+            <p className="py-16 text-center text-[var(--fg-dim)]">
+              <span className="inline-block h-5 w-5 align-middle border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin-slow mr-2" />
+              Loading…
+            </p>
           ) : data.data.length === 0 ? (
-            <p className="py-16 text-center text-slate-500">No products match these filters.</p>
+            <p className="py-16 text-center text-[var(--fg-dim)]">No products match these filters.</p>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="reveal-stagger grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {data.data.map((p: Product) => (
-                  <ProductCard key={p.id} product={p} />
+                  <div key={p.id} className="reveal">
+                    <ProductCard product={p} />
+                  </div>
                 ))}
               </div>
 
@@ -183,14 +193,20 @@ function FilterGroup({
       <p className="label">{title}</p>
       <div className="space-y-1">
         {options.map((opt) => (
-          <label key={opt.value} className="flex cursor-pointer items-center gap-2 text-sm">
+          <label
+            key={opt.value}
+            className="group flex cursor-pointer items-center gap-2.5 text-sm transition-colors duration-200 hover:text-[var(--accent)]"
+          >
             <input
               type="radio"
               name={title}
               checked={value === opt.value}
               onChange={() => onChange(opt.value)}
+              className="accent-[var(--accent)]"
             />
-            <span className="text-slate-700">{opt.label}</span>
+            <span className={value === opt.value ? 'font-semibold text-[var(--accent)]' : 'text-[var(--fg-dim)]'}>
+              {opt.label}
+            </span>
           </label>
         ))}
       </div>
@@ -209,13 +225,15 @@ function Pagination({
 }) {
   if (totalPages <= 1) return null;
   return (
-    <div className="mt-8 flex items-center justify-center gap-2">
+    <div className="mt-10 flex items-center justify-center gap-2">
       {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
         <button
           key={p}
           onClick={() => onNavigate(p)}
-          className={`grid h-9 w-9 place-items-center rounded-lg text-sm font-medium ${
-            p === page ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-100'
+          className={`grid h-9 w-9 place-items-center rounded-sm text-sm font-bold tabular transition-all duration-200 ${
+            p === page
+              ? 'bg-[var(--accent)] text-white shadow-glow'
+              : 'border border-[var(--border)] bg-[var(--bg-card)] text-[var(--fg-dim)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
           }`}
         >
           {p}

@@ -29,12 +29,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-4 py-12">
-      <div className="card p-8">
-        <h1 className="text-2xl font-bold text-slate-900">Sign in</h1>
-        <p className="mt-1 text-sm text-slate-600">
+    <div className="mx-auto max-w-md px-5 py-16">
+      <div className="reveal card p-8">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">◆ Welcome back</p>
+        <h1 className="section-title mt-2 text-[var(--fg)]">Sign in</h1>
+        <p className="mt-2 text-sm text-[var(--fg-dim)]">
           New here?{' '}
-          <Link href="/register" className="font-medium text-brand-600 hover:underline">
+          <Link href="/register" className="underline-anim font-semibold text-[var(--accent)]">
             Create an account
           </Link>
         </p>
@@ -42,34 +43,26 @@ export default function LoginPage() {
         <form onSubmit={submit} className="mt-6 space-y-4">
           <label className="block">
             <span className="label">Email</span>
-            <input
-              type="email"
-              required
-              className="input"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+            <input type="email" required className="input" value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>
           <label className="block">
             <span className="label">Password</span>
-            <input
-              type="password"
-              required
-              className="input"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <input type="password" required className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>
-          {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-          <button type="submit" disabled={loading} className="btn-primary w-full py-2.5">
-            {loading ? 'Signing in…' : 'Sign in'}
+          {error && (
+            <div className="rounded-sm border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <span className="font-semibold">Error:</span> {error}
+            </div>
+          )}
+          <button type="submit" disabled={loading} className="btn-primary w-full py-3">
+            {loading ? 'Signing in…' : 'Sign in →'}
           </button>
         </form>
 
-        <div className="mt-6 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">
-          <p className="font-semibold">Demo credentials</p>
-          <p>Admin: admin@gadgethub.test / Admin#1234</p>
-          <p>Customer: alice@gadgethub.test / Alice#1234</p>
+        <div className="mt-6 rounded-sm border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--fg-dim)]">Demo credentials</p>
+          <p className="mt-1 text-xs text-[var(--fg-dim)]">Admin: admin@gadgethub.test / Admin#1234</p>
+          <p className="text-xs text-[var(--fg-dim)]">Customer: alice@gadgethub.test / Alice#1234</p>
         </div>
       </div>
     </div>

@@ -3,22 +3,24 @@
 @tailwind utilities;
 
 /* ============================================================
-   GADGETHUB — Nothing-style design system
-   Clean white, dot-matrix typography, interactive animations.
+   REVIVE GADGET — Nothing-style design system
+   Clean white, dot-matrix typography, ORANGE accent.
    ============================================================ */
 
 :root {
   --bg: #ffffff;
   --bg-elevated: #f8f8fa;
   --bg-card: #ffffff;
-  --border: #e2e2e6;
-  --border-bright: #c0c0c8;
-  --fg: #1a1a1e;
-  --fg-dim: #6e6e78;
+  --border: #e8e8ec;
+  --border-bright: #c8c8d0;
+  --fg: #14141a;
+  --fg-dim: #5e5e68;
   --fg-faint: #a0a0aa;
-  --accent: #ff3b1f;         /* Nothing red */
-  --accent-hover: #e03518;
-  --accent-glow: rgba(255,59,31,0.12);
+  --accent: #ff6a00;          /* Revive orange */
+  --accent-bright: #ff8520;
+  --accent-hover: #e55f00;
+  --accent-glow: rgba(255,106,0,0.12);
+  --accent-glow-strong: rgba(255,106,0,0.25);
   --green: #1fa852;
   --green-glow: rgba(31,168,82,0.12);
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
@@ -45,10 +47,10 @@ html, body {
   color: #fff;
 }
 
-/* Scrollbar — minimal */
+/* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border-bright); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
 @layer components {
@@ -75,6 +77,7 @@ html, body {
     @apply btn bg-[var(--accent)] text-white rounded-sm;
   }
   .btn-primary:hover {
+    background: var(--accent-hover);
     box-shadow: 0 4px 24px -4px var(--accent);
     transform: translateY(-1px);
   }
@@ -89,7 +92,8 @@ html, body {
     border: 1.5px solid var(--border);
   }
   .btn-secondary:hover {
-    border-color: var(--fg);
+    border-color: var(--accent);
+    color: var(--accent);
     box-shadow: var(--shadow-sm);
     transform: translateY(-1px);
   }
@@ -130,8 +134,8 @@ html, body {
     @apply card cursor-pointer;
   }
   .card-hover:hover {
-    border-color: var(--border-bright);
-    box-shadow: var(--shadow-lg);
+    border-color: var(--accent);
+    box-shadow: 0 12px 40px -8px rgba(255,106,0,0.18);
     transform: translateY(-4px);
   }
   .card-hover:active {
@@ -189,8 +193,14 @@ html, body {
 
 /* Dot grid pattern */
 .dot-bg {
-  background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.07) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Orange dot grid pattern */
+.dot-bg-accent {
+  background-image: radial-gradient(circle, rgba(255,106,0,0.16) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
 }
 
 /* Grid lines */
@@ -208,7 +218,7 @@ html, body {
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,59,31,0.07) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255,106,0,0.08) 0%, transparent 70%);
   transform: translate(-50%, -50%);
   z-index: 0;
   opacity: 0;
@@ -229,9 +239,7 @@ input[type=number]::-webkit-outer-spin-button {
 a { text-decoration: none; color: inherit; }
 
 /* Smooth image reveal */
-.img-reveal {
-  overflow: hidden;
-}
+.img-reveal { overflow: hidden; }
 .img-reveal img {
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -240,9 +248,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* Underline animation */
-.underline-anim {
-  position: relative;
-}
+.underline-anim { position: relative; }
 .underline-anim::after {
   content: '';
   position: absolute;
@@ -253,9 +259,7 @@ a { text-decoration: none; color: inherit; }
   background: var(--accent);
   transition: width 0.3s ease;
 }
-.underline-anim:hover::after {
-  width: 100%;
-}
+.underline-anim:hover::after { width: 100%; }
 
 /* Fade-in keyframe for initial load */
 @keyframes fade-up {
@@ -264,4 +268,90 @@ a { text-decoration: none; color: inherit; }
 }
 .animate-fade-up {
   animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ============================================================
+   HERO — giant dot-matrix branding
+   ============================================================ */
+
+/* Mega hero text — 50pt base, scales up on large screens.
+   text-shadow creates the "dotted" feel behind the strokes. */
+.hero-mega {
+  font-family: 'NDot 47', 'NDot', 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  font-size: clamp(3.5rem, 11vw, 8.5rem); /* ~56px → ~136px */
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.hero-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--fg);
+  transition: -webkit-text-stroke 0.4s ease, color 0.4s ease;
+}
+.hero-outline:hover {
+  color: var(--accent);
+  -webkit-text-stroke: 2px var(--accent);
+}
+
+.hero-stroke-accent {
+  color: var(--accent);
+}
+
+/* Floating animation for hero accents */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+/* Glitch underline sweep for hero CTA */
+@keyframes sweep {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.text-sweep {
+  background: linear-gradient(90deg, var(--fg) 0%, var(--accent) 50%, var(--fg) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sweep 3s linear infinite;
+}
+
+/* Tilt card on hover */
+.tilt-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tilt-card:hover {
+  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+}
+
+/* Big ticker / marquee text */
+.ticker {
+  font-family: 'NDot 47', 'NDot', 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Animated stat counters container */
+.stat-num {
+  font-family: 'NDot 47', 'NDot', 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Section heading */
+.section-title {
+  font-family: 'NDot 47', 'NDot', 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }

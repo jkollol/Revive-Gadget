@@ -31,35 +31,32 @@ export default function AdminPage() {
   }, [user]);
 
   if (loading || !user || user.role !== 'ADMIN') {
-    return <p className="py-16 text-center text-slate-500">Loading…</p>;
+    return <p className="py-16 text-center text-[var(--fg-dim)]">Loading…</p>;
   }
 
-  const filteredOrders = statusFilter
-    ? orders.filter((o) => o.status === statusFilter)
-    : orders;
+  const filteredOrders = statusFilter ? orders.filter((o) => o.status === statusFilter) : orders;
   const lowStock = products.filter(
-    (p) =>
-      p.type === 'NEW' &&
-      p.newDetail &&
-      p.newDetail.stockQuantity <= p.newDetail.reorderThreshold,
+    (p) => p.type === 'NEW' && p.newDetail && p.newDetail.stockQuantity <= p.newDetail.reorderThreshold,
   );
-  const paidRevenue = orders
-    .filter((o) => o.paymentStatus === 'PAID')
-    .reduce((s, o) => s + o.total, 0);
+  const paidRevenue = orders.filter((o) => o.paymentStatus === 'PAID').reduce((s, o) => s + o.total, 0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-900">Admin panel</h1>
+    <div className="mx-auto max-w-7xl px-5 py-8">
+      <div className="reveal mb-8 border-b border-[var(--border)] pb-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">◆ Admin</p>
+        <h1 className="section-title mt-2 text-[var(--fg)]">Dashboard</h1>
+      </div>
 
-      <div className="mt-6 flex gap-2 border-b border-slate-200">
+      {/* Tabs */}
+      <div className="reveal flex gap-1 border-b border-[var(--border)]">
         {(['overview', 'products', 'orders'] as Tab[]).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`border-b-2 px-4 py-2 text-sm font-medium capitalize ${
+            className={`px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-200 ${
               tab === t
-                ? 'border-brand-600 text-brand-600'
-                : 'border-transparent text-slate-600 hover:text-slate-900'
+                ? 'border-b-2 border-[var(--accent)] text-[var(--accent)]'
+                : 'text-[var(--fg-dim)] hover:text-[var(--accent)]'
             }`}
           >
             {t}
@@ -68,24 +65,29 @@ export default function AdminPage() {
       </div>
 
       {tab === 'overview' && (
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Stat label="Products" value={String(products.length)} />
-          <Stat label="Orders" value={String(orders.length)} />
-          <Stat label="Revenue (paid)" value={formatPrice(paidRevenue)} />
-          <div className="card col-span-full p-5">
-            <h2 className="font-semibold text-slate-900">Low stock alerts</h2>
+        <div className="reveal-stagger mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="reveal card p-5">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--fg-faint)]">Products</p>
+            <p className="stat-num mt-1 text-[var(--accent)]">{products.length}</p>
+          </div>
+          <div className="reveal card p-5">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--fg-faint)]">Orders</p>
+            <p className="stat-num mt-1 text-[var(--accent)]">{orders.length}</p>
+          </div>
+          <div className="reveal card p-5">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--fg-faint)]">Revenue (paid)</p>
+            <p className="stat-num mt-1 text-[var(--accent)]">{formatPrice(paidRevenue)}</p>
+          </div>
+          <div className="reveal card col-span-full p-5">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--fg-dim)]">Low stock alerts</p>
             {lowStock.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-500">
-                All new products are above reorder threshold.
-              </p>
+              <p className="mt-2 text-sm text-[var(--fg-dim)]">All new products are above reorder threshold.</p>
             ) : (
               <ul className="mt-2 space-y-1 text-sm">
                 {lowStock.map((p) => (
                   <li key={p.id} className="flex justify-between">
-                    <span className="text-slate-700">{p.name}</span>
-                    <span className="font-medium text-amber-700">
-                      {p.newDetail!.stockQuantity} left (reorder ≤ {p.newDetail!.reorderThreshold})
-                    </span>
+                    <span className="text-[var(--fg)]">{p.name}</span>
+                    <span className="font-semibold text-amber-600">{p.newDetail!.stockQuantity} left (reorder ≤ {p.newDetail!.reorderThreshold})</span>
                   </li>
                 ))}
               </ul>
@@ -96,14 +98,12 @@ export default function AdminPage() {
 
       {tab === 'products' && (
         <div className="mt-6">
-          <div className="mb-4 flex justify-end">
-            <Link href="/admin/products/new" className="btn-primary">
-              + Add product
-            </Link>
+          <div className="reveal mb-4 flex justify-end">
+            <Link href="/admin/products/new" className="btn-primary text-[10px]">+ Add product</Link>
           </div>
-          <div className="overflow-x-auto card">
+          <div className="reveal overflow-x-auto card" style={{ transitionDelay: '80ms' }}>
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+              <thead className="bg-[var(--bg-elevated)] text-[10px] uppercase tracking-[0.14em] text-[var(--fg-dim)]">
                 <tr>
                   <th className="px-4 py-3">Name</th>
                   <th className="px-4 py-3">Type</th>
@@ -112,29 +112,23 @@ export default function AdminPage() {
                   <th className="px-4 py-3"></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[var(--border)]">
                 {products.map((p) => (
-                  <tr key={p.id}>
-                    <td className="px-4 py-3 font-medium text-slate-900">{p.name}</td>
+                  <tr key={p.id} className="transition-colors duration-150 hover:bg-[var(--bg-elevated)]">
+                    <td className="px-4 py-3 font-semibold text-[var(--fg)]">{p.name}</td>
                     <td className="px-4 py-3">
                       {p.type === 'PRE_OWNED' ? (
-                        <span className="badge bg-purple-100 text-purple-800">Pre-owned</span>
+                        <span className="badge border border-[var(--accent)]/30 bg-[var(--accent-glow)] text-[var(--accent)]">Pre-owned</span>
                       ) : (
-                        <span className="badge bg-brand-100 text-brand-800">New</span>
+                        <span className="badge border border-[var(--green)]/30 bg-[var(--green-glow)] text-[var(--green)]">New</span>
                       )}
                     </td>
-                    <td className="px-4 py-3">{formatPrice(p.price)}</td>
-                    <td className="px-4 py-3 text-slate-600">
-                      {p.type === 'NEW'
-                        ? `${p.newDetail?.stockQuantity ?? 0} units`
-                        : p.preownedDetail?.isSold
-                          ? 'Sold'
-                          : 'Available'}
+                    <td className="px-4 py-3 tabular">{formatPrice(p.price)}</td>
+                    <td className="px-4 py-3 text-[var(--fg-dim)]">
+                      {p.type === 'NEW' ? `${p.newDetail?.stockQuantity ?? 0} units` : p.preownedDetail?.isSold ? 'Sold' : 'Available'}
                     </td>
                     <td className="px-4 py-3">
-                      <Link href={`/admin/products/${p.id}`} className="text-brand-600 hover:underline">
-                        Manage
-                      </Link>
+                      <Link href={`/admin/products/${p.id}`} className="underline-anim text-[var(--accent)]">Manage</Link>
                     </td>
                   </tr>
                 ))}
@@ -146,7 +140,7 @@ export default function AdminPage() {
 
       {tab === 'orders' && (
         <div className="mt-6">
-          <div className="mb-4">
+          <div className="reveal mb-4">
             <select
               className="input max-w-xs"
               value={statusFilter}
@@ -161,7 +155,7 @@ export default function AdminPage() {
               <option value="CANCELLED">Cancelled</option>
             </select>
           </div>
-          <div className="space-y-2">
+          <div className="reveal-stagger space-y-3">
             {filteredOrders.map((o) => (
               <OrderRow key={o.id} order={o} onChanged={(id, status) =>
                 setOrders((prev) => prev.map((p) => (p.id === id ? { ...p, status } : p)))
@@ -174,22 +168,7 @@ export default function AdminPage() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="card p-5">
-      <p className="text-xs uppercase tracking-wide text-slate-400">{label}</p>
-      <p className="mt-1 text-2xl font-bold text-slate-900">{value}</p>
-    </div>
-  );
-}
-
-function OrderRow({
-  order,
-  onChanged,
-}: {
-  order: OrderView;
-  onChanged: (id: string, status: OrderView['status']) => void;
-}) {
+function OrderRow({ order, onChanged }: { order: OrderView; onChanged: (id: string, status: OrderView['status']) => void }) {
   const [status, setStatus] = useState(order.status);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -224,19 +203,17 @@ function OrderRow({
   };
 
   return (
-    <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
+    <div className="reveal card flex flex-wrap items-center justify-between gap-3 p-4">
       <div>
-        <Link href={`/orders/${order.id}`} className="font-semibold text-slate-900 hover:underline">
-          {order.orderNumber}
-        </Link>
-        <p className="text-xs text-slate-500">{formatDate(order.createdAt)}</p>
+        <Link href={`/orders/${order.id}`} className="underline-anim font-bold text-[var(--fg)]">{order.orderNumber}</Link>
+        <p className="text-[11px] text-[var(--fg-faint)]">{formatDate(order.createdAt)}</p>
       </div>
       <span className={`badge ${orderStatusColor(status)}`}>{status}</span>
-      <span className="font-semibold text-slate-900">{formatPrice(order.total)}</span>
+      <span className="font-bold text-[var(--fg)] tabular">{formatPrice(order.total)}</span>
       <div className="flex items-center gap-2">
-        {error && <span className="text-xs text-red-600">{error}</span>}
+        {error && <span className="text-[10px] text-red-600">{error}</span>}
         <select
-          className="input max-w-[10rem]"
+          className="input max-w-[10rem] text-[11px]"
           value={status}
           disabled={saving}
           onChange={(e) => update(e.target.value as OrderView['status'])}
@@ -248,7 +225,7 @@ function OrderRow({
           <option value="DELIVERED">Delivered</option>
           <option value="CANCELLED">Cancelled</option>
         </select>
-        {saving && <span className="text-xs text-slate-500">…</span>}
+        {saving && <span className="text-[10px] text-[var(--fg-faint)]">saving…</span>}
       </div>
     </div>
   );

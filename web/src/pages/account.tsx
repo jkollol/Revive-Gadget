@@ -16,18 +16,20 @@ export default function AccountPage() {
   }, [loading, user, router]);
 
   useEffect(() => {
-    if (user) {
-      api.listOrders().then((r) => setOrders(r.data)).catch(() => setOrders([]));
-    }
+    if (user) api.listOrders().then((r) => setOrders(r.data)).catch(() => setOrders([]));
   }, [user]);
 
-  if (loading || !user) return <p className="py-16 text-center text-slate-500">Loading…</p>;
+  if (loading || !user) return <p className="py-16 text-center text-[var(--fg-dim)]">Loading…</p>;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-900">Account</h1>
+    <div className="mx-auto max-w-4xl px-5 py-8">
+      <div className="reveal mb-8 border-b border-[var(--border)] pb-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">◆ Account</p>
+        <h1 className="section-title mt-2 text-[var(--fg)]">{user.fullName}</h1>
+      </div>
 
-      <div className="mt-4 card p-5">
+      <div className="reveal card p-5">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--fg-dim)] mb-4">Profile</p>
         <div className="grid grid-cols-2 gap-4 text-sm">
           <Field label="Name" value={user.fullName} />
           <Field label="Email" value={user.email} />
@@ -35,30 +37,35 @@ export default function AccountPage() {
           <Field label="Phone" value={user.phone ?? '—'} />
         </div>
         {user.role === 'ADMIN' && (
-          <Link href="/admin" className="btn-secondary mt-4">
-            Go to admin panel
-          </Link>
+          <Link href="/admin" className="btn-secondary mt-4 text-[10px]">Go to admin panel →</Link>
         )}
       </div>
 
-      <h2 className="mt-8 text-lg font-bold text-slate-900">Order history</h2>
+      <div className="reveal mt-10" style={{ transitionDelay: '80ms' }}>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">◆ Orders</p>
+        <h2 className="section-title mt-2 text-[var(--fg)]">Order history</h2>
+      </div>
+
       {orders.length === 0 ? (
-        <p className="mt-2 text-sm text-slate-500">No orders yet.</p>
+        <div className="reveal mt-4 card p-6 text-center" style={{ transitionDelay: '120ms' }}>
+          <p className="text-sm text-[var(--fg-dim)]">No orders yet.</p>
+          <Link href="/catalog" className="btn-secondary mt-3 inline-flex text-[10px]">Browse catalog</Link>
+        </div>
       ) : (
-        <div className="mt-3 space-y-3">
+        <div className="reveal-stagger mt-4 space-y-3">
           {orders.map((o) => (
             <Link
               key={o.id}
               href={`/orders/${o.id}`}
-              className="card flex items-center justify-between p-4 hover:shadow-md"
+              className="reveal card-hover block flex items-center justify-between p-4"
             >
               <div>
-                <p className="font-semibold text-slate-900">{o.orderNumber}</p>
-                <p className="text-xs text-slate-500">{formatDate(o.createdAt)}</p>
+                <p className="font-bold text-[var(--fg)]">{o.orderNumber}</p>
+                <p className="text-[11px] text-[var(--fg-faint)]">{formatDate(o.createdAt)}</p>
               </div>
               <div className="text-right">
                 <span className={`badge ${orderStatusColor(o.status)}`}>{o.status}</span>
-                <p className="mt-1 text-sm font-semibold text-slate-900">{formatPrice(o.total)}</p>
+                <p className="mt-1 text-sm font-bold text-[var(--fg)] tabular">{formatPrice(o.total)}</p>
               </div>
             </Link>
           ))}
@@ -71,8 +78,8 @@ export default function AccountPage() {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs uppercase tracking-wide text-slate-400">{label}</p>
-      <p className="font-medium text-slate-800">{value}</p>
+      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--fg-faint)]">{label}</p>
+      <p className="font-semibold text-[var(--fg)]">{value}</p>
     </div>
   );
 }
